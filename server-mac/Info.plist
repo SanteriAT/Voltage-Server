@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Voltage Server</string>
+    <key>CFBundleDisplayName</key>
+    <string>Voltage Server</string>
+    <key>CFBundleIdentifier</key>
+    <string>fi.alaturkia.voltageserver</string>
+    <key>CFBundleExecutable</key>
+    <string>VoltageServer</string>
+    <key>CFBundleIconFile</key>
+    <string>VoltageServer.icns</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>__VERSION__</string>
+    <key>CFBundleVersion</key>
+    <string>__VERSION__</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>12.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSHumanReadableCopyright</key>
+    <string>Voltage — the energy drink index</string>
+</dict>
+</plist>

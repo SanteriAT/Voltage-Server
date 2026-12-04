@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Everything that makes Voltage Server a Voltage Server, shared by the Windows server (WPF) and the
+    Mac server (Avalonia): the data store, encryption and master password, pairing and the HTTPS API.
+    Both servers use this exact code, so their data, backups and protocol are identical: a backup made
+    on Windows restores on a Mac and the other way round, and every phone app talks to either.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>VoltageServer</RootNamespace>
+    <AssemblyName>VoltageServer.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- Pairing QR codes (MIT). -->
+    <PackageReference Include="QRCoder" Version="1.8.1" />
+    <!-- Windows DPAPI, used only on Windows (older data, "Remember on this PC"). -->
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.0" />
+  </ItemGroup>
+
+</Project>

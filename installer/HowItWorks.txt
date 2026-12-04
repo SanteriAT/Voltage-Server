@@ -1,0 +1,60 @@
+HOW VOLTAGE WORKS
+
+Voltage has two parts:
+
+  • Voltage Server (this program) runs on this PC. It keeps everything:
+    the drinks and their photos, everyone's ratings, accounts and friends.
+    Its window is where you add and edit drinks, manage accounts and pair phones.
+
+  • The Voltage app runs on Android phones and iPhones. People sign in, rate drinks and see
+    their friends' rankings. All of it is saved on the server.
+
+The server's data is kept in your Documents folder ("Voltage Server"), so
+reinstalling or updating doesn't touch it. Back that folder up to keep your data.
+
+
+HOW THE CONNECTION IS PROTECTED
+
+Phones reach the server through one TCP port (5443 unless you change it).
+On your router you forward that one port to this PC so phones can connect
+from anywhere. Everything is protected in layers:
+
+  1. Encryption. Every connection uses HTTPS (TLS 1.2/1.3). The server makes
+     its own certificate on first start; its key is encrypted and
+     locked with your master password.
+
+  2. Only paired phones. Each phone creates its own key inside its secure
+     hardware, where it can't be copied out. You pair a phone once with a
+     one-time code from the server (Phones → Pair a phone). The code works
+     once, for 10 minutes. Without a paired key, the server cuts the
+     connection during the handshake, so scanners, browsers and anything
+     else can't even reach it.
+
+  3. Only the real server. The pairing code's first half is a fingerprint
+     of this server's key. The phone checks it before sending anything, and
+     afterwards it refuses any other server.
+
+  4. Master password. All accounts, ratings and paired phones are stored
+     encrypted with a key that your master password locks. You set it at the
+     first start. Backups carry the locked key, so you can move the server to
+     another PC (or a Mac running Voltage Server for Mac) with a backup
+     and the master password. Write it down: without
+     it the data can't be recovered.
+
+  5. Accounts. On top of that, people sign in with a username and password.
+     Wrong passwords are limited, and "Forgot password" uses the four
+     security questions each person sets at their first sign-in.
+
+A lost or replaced phone can be removed on the Phones tab at any time.
+
+
+WHAT THIS SETUP DOES
+
+  • Installs Voltage Server.
+  • Optionally opens Windows Firewall for Voltage Server: one inbound rule,
+    TCP on its port, for VoltageServer.exe only. It can also remove the
+    broader rules Windows sometimes creates by itself (all ports, TCP and UDP).
+  • Saves the port and your public address for the server.
+
+You'll still need to forward the port on your router; the last page of
+this setup shows exactly what to forward.

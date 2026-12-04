@@ -1,0 +1,15 @@
+# .NET build output (contains the build computer's folder paths)
+bin/
+obj/
+.vs/
+*.user
+server/publish/
+server-mac/dist/
+installer/Output/
+
+# Release files are big: attach them to a GitHub release instead of committing them.
+# (releases/README.md and SHA256SUMS.txt are still committed.)
+releases/windows/
+releases/mac/
+
+.idea/

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage privacy policy</title>
+<style>
+  :root { --bg:#fbf8f1; --card:#fff; --text:#1d1a14; --muted:#6b6455; --line:#e7dfcd; --gold:#8a6a1f; --code:#f3ecdc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111014; --card:#1a191e; --text:#ece6d8; --muted:#a39b89; --line:#2c2a31; --gold:#d4ae63; --code:#24222a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 "Segoe UI", -apple-system, system-ui, sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 40px 20px 64px; }
+  .over { color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  h1 { font: 600 38px/1.15 Georgia, "Times New Roman", serif; margin: 6px 0 6px; }
+  h2 { font: 600 23px/1.25 Georgia, serif; margin: 36px 0 8px; }
+  p.lead { color:var(--muted); font-size:18px; margin-top:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 22px; margin:14px 0; }
+  .key { border-left: 3px solid var(--gold); }
+  ul { padding-left: 22px; } li { margin: 5px 0; }
+  table { width:100%; border-collapse: collapse; font-size:15px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.06em; }
+  code { background:var(--code); border-radius:6px; padding:1px 6px; font: 14px Consolas, Menlo, monospace; }
+  .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="over">Voltage</div>
+  <h1>Privacy policy</h1>
+  <p class="lead">For the Voltage app (Android and iPhone) and Voltage Server (Windows and Mac). Effective 3 December 2026.</p>
+
+  <div class="card key">
+    <p><b>In short:</b> the developer of Voltage doesn't collect, receive or store any of your data. There's no Voltage cloud service, no analytics, no advertising and no tracking.</p>
+    <p style="margin-bottom:0">Voltage works only with a Voltage Server that someone runs on their own computer. The data the app needs is kept on that server, and only the person who runs it (the <b>server owner</b>) has access to it.</p>
+  </div>
+
+  <h2>Who is responsible for your data</h2>
+  <p>Each Voltage Server is self-hosted. When you use the app, your data is sent to and stored on the Voltage Server you paired your phone with, which is run by you or by someone you know. That person decides who can use their server and looks after its data. Questions about the data on a server, or requests about it, go to its owner.</p>
+  <p>The developer of Voltage provides the software only and has no access to any server or to the data on it.</p>
+
+  <h2>What is stored on the Voltage Server</h2>
+  <table>
+    <tr><th>Data</th><th>Why</th></tr>
+    <tr><td>Your username (the name you choose; it doesn't have to be your real name)</td><td>To sign in and to show your ratings to others on the same server</td></tr>
+    <tr><td>Your password and the answers to your four security questions, stored only as salted hashes (they can't be read back), and the questions you chose</td><td>Signing in, and resetting a forgotten password</td></tr>
+    <tr><td>Your ratings and the comments you write</td><td>The app's purpose: rankings, shared with others on the same server</td></tr>
+    <tr><td>Your friends list, the people you've blocked, and reports you send about reviews</td><td>Friends rankings; hiding people you blocked; letting the server owner review reports</td></tr>
+    <tr><td>Sign-in sessions (a random token per phone)</td><td>Keeping you signed in</td></tr>
+    <tr><td>Each paired phone's public key, its model name (for example "Pixel 10") and when it was paired and last connected</td><td>Only paired phones can connect; the owner can remove a lost phone</td></tr>
+  </table>
+  <p>Everything about people is stored encrypted (AES-256) on the server's computer, locked with the owner's master password. The server keeps a short list of recent connections on screen while it runs; it isn't saved. Backups the owner makes contain the same encrypted data.</p>
+  <p>The server doesn't ask for or store your email address, phone number, location, contacts, photos or payment details.</p>
+
+  <h2>What is stored on your phone</h2>
+  <ul>
+    <li>The server's addresses and its public key fingerprint (so the app only talks to your server).</li>
+    <li>The phone's own key, created on the phone and kept in its secure key storage (Android Keystore or the iPhone's Secure Enclave). It never leaves the phone.</li>
+    <li>Your username and sign-in token, and your theme and title preferences.</li>
+  </ul>
+  <p>The app also has a <b>demo mode</b> (for app store reviewers) with made-up drinks and people. Everything in it, including any account created there, is kept only in the phone's memory and is gone when the app closes.</p>
+  <p>Drink photos from the server are cached on the phone (Android: in memory while the app runs; iPhone: also in the app's cache folder). Uninstalling the app removes all of this from the phone.</p>
+
+  <h2>How data travels</h2>
+  <p>The app connects only to your Voltage Server, directly, over an encrypted connection (TLS). The phone checks it's talking to the right server, and the server accepts only paired phones. Nothing is sent to the developer or to any other company.</p>
+  <p><b>QR code scanning:</b> on Android, scanning a pairing QR code uses the code scanner in Google Play services. The scanning itself happens on the phone, and the camera image isn't stored. Google may collect basic diagnostic and usage information about the scanner, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. On iPhone, scanning uses the system camera and nothing is shared. You can always type the address and code instead of scanning.</p>
+
+  <h2>Who can see what</h2>
+  <ul>
+    <li><b>Other people on the same server</b> can see your username, your ratings and your comments, except people you've blocked or who've blocked you.</li>
+    <li><b>The server owner</b> can see usernames, ratings, comments, friends lists, reports and paired phones in Voltage Server. They can't see passwords or security answers.</li>
+    <li><b>Nobody else.</b> There's no shared directory between servers, and the developer has no access.</li>
+  </ul>
+
+  <h2>Reporting and blocking</h2>
+  <p>You can report a review from the ⋮ menu next to it. The report, with your username and the reason, goes to the server owner, who can delete the comment or the rating. The person you reported isn't told who reported them. You can also block a person: you then don't see each other's ratings, and any friendship between you ends. Unblock them in Profile → Blocked people.</p>
+
+  <h2 id="delete">Deleting your account and data</h2>
+  <div class="card">
+    <p><b>In the app:</b> Profile → <b>Delete account…</b>, then enter your password. This immediately and permanently deletes from your Voltage Server:</p>
+    <ul>
+      <li>your account (username, password and security questions) and your sign-in sessions,</li>
+      <li>all your ratings and comments,</li>
+      <li>your friends list, and you from other people's friends lists,</li>
+      <li>the people you blocked and the people who blocked you,</li>
+      <li>the reports you sent and the reports about your reviews.</li>
+    </ul>
+    <p><b>If you can't use the app</b> (for example, you lost your phone or forgot your password), ask the owner of your Voltage Server. They can delete your account with Users → <b>Delete user</b>, which removes the same data.</p>
+    <p style="margin-bottom:0"><b>Backups:</b> backups the owner made before the deletion may still contain your data, encrypted, until the owner deletes them. Voltage Server keeps only the 15 newest backups in its backup folder and deletes older ones automatically; copies the owner saved elsewhere are up to them.</p>
+  </div>
+  <p>To remove the data on your phone, uninstall the app, or sign out and unpair it from the sign-in screen.</p>
+
+  <h2>Children</h2>
+  <p>Voltage is about energy drinks and isn't meant for children. Server owners shouldn't let children under 13 (or the age required where they live) create accounts.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version is published at this address with a new effective date. Changes never take effect retroactively for data on your server, because that data stays with the server owner.</p>
+
+  <h2>Contact</h2>
+  <p>About this policy or the Voltage software: <b id="contact">santeri (at) ala-turkia.fi</b>.<br>
+  About the data on a particular server: that server's owner.</p>
+  <!-- The address isn't written out in the page, so simple address-harvesting bots don't find it;
+       this puts it together for people reading the page (without scripts it stays "(at)"). -->
+  <script>
+    (function () {
+      var u = ["san", "teri"].join(""), d = ["ala-turkia", "fi"].join(".");
+      var a = document.createElement("a");
+      a.href = "mai" + "lto:" + u + "@" + d;
+      a.textContent = u + "@" + d;
+      var el = document.getElementById("contact");
+      el.textContent = "";
+      el.appendChild(a);
+    })();
+  </script>
+</main>
+</body>
+</html>

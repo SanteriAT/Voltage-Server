@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Only for the system tray icon (NotifyIcon); the UI itself is WPF. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>VoltageServer</AssemblyName>
+    <RootNamespace>VoltageServer</RootNamespace>
+    <Product>Voltage Server</Product>
+    <!-- Bumped by release.ps1 for every release; see CHANGELOG.md. -->
+    <Version>1.14.5</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- Same design as the Android launcher icon; regenerate with server\tools\make-icon.ps1. -->
+    <ApplicationIcon>Assets\VoltageServer.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- Keep WPF types unambiguous (Application, MessageBox, Button…) next to Windows Forms. -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="Assets\VoltageServer.ico" />
+  </ItemGroup>
+
+  <!-- Kestrel web server inside the desktop app. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <!-- The data store, encryption, pairing and HTTPS API, shared with the Mac server. -->
+  <ItemGroup>
+    <ProjectReference Include="..\VoltageServer.Core\VoltageServer.Core.csproj" />
+  </ItemGroup>
+
+  <!-- A new server starts with the drink list only. No photos (the owner adds their own, see
+       installer\DrinkPhotos.html), and no accounts or ratings, so the install folder holds no
+       usernames or test passwords. -->
+  <ItemGroup>
+    <Content Include="..\seed\drinks.csv" Link="seed\drinks.csv" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\installer\DrinkPhotos.html" Link="DrinkPhotos.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

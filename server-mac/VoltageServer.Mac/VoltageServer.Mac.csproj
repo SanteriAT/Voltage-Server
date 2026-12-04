@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Voltage Server for macOS. The window is Avalonia; everything else (data, encryption, pairing, the
+    HTTPS API) is VoltageServer.Core, the same code the Windows server runs. Build the .app with
+    server-mac/build-mac.sh. It also runs on Windows, which is handy for testing.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>VoltageServer</AssemblyName>
+    <RootNamespace>VoltageServer.Mac</RootNamespace>
+    <Product>Voltage Server</Product>
+    <!-- Bumped by release.ps1 for every release; see CHANGELOG.md. -->
+    <Version>1.14.5</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ApplicationIcon>Assets\VoltageServer.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <ProjectReference Include="..\..\server\VoltageServer.Core\VoltageServer.Core.csproj" />
+    <AvaloniaResource Include="Assets\VoltageServer.ico" />
+  </ItemGroup>
+
+  <!-- A new server starts with the drink list only: no photos (the owner adds their own, see
+       installer\DrinkPhotos.html) and no accounts or ratings. -->
+  <ItemGroup>
+    <Content Include="..\..\server\seed\drinks.csv" Link="seed\drinks.csv" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\installer\DrinkPhotos.html" Link="DrinkPhotos.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

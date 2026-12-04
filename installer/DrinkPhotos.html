@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drink photo guide</title>
+<style>
+  :root { --bg:#fbf8f1; --card:#fff; --text:#1d1a14; --muted:#6b6455; --line:#e7dfcd; --gold:#8a6a1f; --code:#f3ecdc; --good:#2f7a45; --bad:#a8402f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111014; --card:#1a191e; --text:#ece6d8; --muted:#a39b89; --line:#2c2a31; --gold:#d4ae63; --code:#24222a; --good:#6cc28a; --bad:#e08a78; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI", -apple-system, system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
+  .over { color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  h1 { font: 600 40px/1.15 Georgia, "Times New Roman", serif; margin: 6px 0 10px; }
+  h2 { font: 600 24px/1.25 Georgia, serif; margin: 40px 0 10px; }
+  p.lead { color:var(--muted); font-size:18px; margin-top:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 22px; margin:14px 0; }
+  ol, ul { padding-left: 22px; } li { margin: 6px 0; }
+  code, kbd { background:var(--code); border-radius:6px; padding:1px 6px; font: 14px Consolas, Menlo, monospace; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+  .grid .card { margin:0; }
+  .grid h3 { margin:0 0 4px; font-size:16px; }
+  .grid p { margin:0; color:var(--muted); font-size:14px; }
+  table { width:100%; border-collapse: collapse; font-size:15px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.06em; }
+  .do h3 { color:var(--good); } .dont h3 { color:var(--bad); }
+  .note { border-left: 3px solid var(--gold); padding: 4px 14px; color: var(--muted); }
+  .demo { display:flex; gap:18px; align-items:flex-end; flex-wrap:wrap; }
+  .tile { width:72px; height:100px; border-radius:20px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; }
+  .can { width:34px; height:84px; border-radius:7px; background:linear-gradient(90deg,#1e6b3a,#3fb36a 45%,#1e6b3a); }
+  .demo figcaption { font-size:13px; color:var(--muted); margin-top:6px; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="over">Voltage Server</div>
+  <h1>Drink photo guide</h1>
+  <p class="lead">A new Voltage Server comes with a list of drinks but no photos. Here's how to add your own so they look right in the app.</p>
+
+  <h2>Adding a photo</h2>
+  <div class="card">
+    <ol>
+      <li>In Voltage Server, open <b>Drinks</b> and choose <b>Add drink</b>, or select a drink and choose <b>Edit</b>.</li>
+      <li>Drop the image file on the photo box, click it to choose a file, or copy an image and press <b>Paste</b> (<kbd>Ctrl+V</kbd> on Windows, <kbd>⌘V</kbd> on a Mac).</li>
+      <li>Keep <b>Make background white and crop</b> ticked unless the result looks wrong (see below), check the preview, and save.</li>
+    </ol>
+    <p class="note">Phones pick up the new photo the next time they refresh. A replaced photo is fetched again automatically.</p>
+  </div>
+
+  <h2>What the server does for you</h2>
+  <p>You don't need to resize or convert anything. Every photo you add is turned into the same format the app expects:</p>
+  <div class="grid">
+    <div class="card"><h3>White background</h3><p>Transparent areas become white. With the checkbox on, plain grey or black studio backgrounds are also turned white.</p></div>
+    <div class="card"><h3>Cropped</h3><p>Empty margins around the can are cut away, leaving a small border.</p></div>
+    <div class="card"><h3>Resized</h3><p>The longest side becomes at most 600 pixels. Smaller images are not enlarged.</p></div>
+    <div class="card"><h3>Saved as JPG</h3><p>Stored as a JPG (quality 90) in the data folder's <code>drink_images</code>. The drink's accent colour is picked from the photo.</p></div>
+  </div>
+
+  <h2>The ideal photo</h2>
+  <div class="card">
+    <figure class="demo" style="margin:0">
+      <div><div class="tile"><div class="can"></div></div><figcaption>How the app<br>shows it</figcaption></div>
+      <div style="flex:1; min-width:240px">
+        <p style="margin-top:0">The app shows each drink in a small upright tile (about 7 wide by 10 tall) on white, with the whole photo fitted inside. A photo shaped like the tile fills it best.</p>
+      </div>
+    </figure>
+    <table>
+      <tr><th>Setting</th><th>Best</th><th>Works too</th></tr>
+      <tr><td>Subject</td><td>One can or bottle, front label facing the camera, standing upright</td><td>A slight angle, if the label is readable</td></tr>
+      <tr><td>Background</td><td>Transparent (PNG or WebP) or plain white</td><td>Plain light grey, or plain black</td></tr>
+      <tr><td>Shape</td><td>Portrait, about 3:4 or 2:3 (taller than wide)</td><td>Square; it gets cropped to the can anyway</td></tr>
+      <tr><td>Size</td><td>At least 600 pixels tall</td><td>Down to about 300 pixels; smaller looks blurry</td></tr>
+      <tr><td>File type</td><td>PNG, JPG or WebP</td><td>GIF, BMP, TIFF, AVIF and HEIC (iPhone photos)</td></tr>
+      <tr><td>File size</td><td>Anything up to a few MB</td><td>Larger files work, they just take longer to load</td></tr>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card do"><h3>Do</h3>
+      <ul>
+        <li>Fill the frame with the can, with a little space around it.</li>
+        <li>Use even light without strong reflections on the label.</li>
+        <li>Use a photo you took yourself, or one you have permission to use.</li>
+        <li>Use the same style for every drink, so the list looks consistent.</li>
+      </ul>
+    </div>
+    <div class="card dont"><h3>Avoid</h3>
+      <ul>
+        <li>Several cans, multipacks or a can in someone's hand.</li>
+        <li>Busy backgrounds (a shop shelf, a table, a pattern): they can't be removed and make the tile cluttered.</li>
+        <li>Text, logos or watermarks added on top of the photo.</li>
+        <li>Very wide (landscape) photos: the can ends up tiny in the tile.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Taking the photo yourself</h2>
+  <div class="card">
+    <ol>
+      <li>Stand the can on a sheet of white paper, with another sheet curved up behind it as a background.</li>
+      <li>Shoot in daylight near a window, or with two lamps from the sides, to avoid a glare stripe down the can.</li>
+      <li>Hold the phone at the height of the label's middle, straight on, and zoom in a little rather than moving close (less distortion).</li>
+      <li>Copy the photo to the computer and add it in Voltage Server. iPhone photos (HEIC) work as they are.</li>
+    </ol>
+  </div>
+
+  <h2>When the result looks wrong</h2>
+  <div class="card">
+    <ul>
+      <li><b>Parts of a white or silver can disappeared</b> into the background: untick <b>Make background white and crop</b>. Grey or black backgrounds are then left as they are; transparent areas still become white and empty white margins are still trimmed.</li>
+      <li><b>The crop cut too much or too little</b>: the background wasn't plain enough. Crop the photo yourself in any photo editor, then add it again.</li>
+      <li><b>It looks blurry in the app</b>: the original was too small. Use a larger one (at least 600 pixels tall).</li>
+      <li><b>"That file isn't an image"</b>: it's in a format the computer can't open. Save it as PNG or JPG first.</li>
+      <li><b>No photo at all</b> in the app: the drink is shown as a coloured can with the brand's initials until a photo is added. That's normal.</li>
+    </ul>
+  </div>
+
+  <h2>Where the photos are kept</h2>
+  <p>In the data folder, <code>Voltage Server\drink_images</code> (Windows: <code>Documents\Voltage Server</code>, Mac: <code>~/Documents/Voltage Server</code>). They're included in backups. Don't put files there by hand: add and remove photos in Voltage Server, so the drink list stays in step.</p>
+</main>
+</body>
+</html>

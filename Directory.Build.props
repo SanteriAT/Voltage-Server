@@ -1,0 +1,10 @@
+<Project>
+  <!-- Applies to every .NET project here (server, server core, Mac server).
+       The compiler normally writes the full build folder (C:\Users\<name>\...) into each DLL
+       (the debug-symbol path and source paths in stack traces). Map it to "/_/" so releases
+       don't reveal who built them or where. -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)').TrimEnd('\').TrimEnd('/'))=/_/</PathMap>
+  </PropertyGroup>
+</Project>

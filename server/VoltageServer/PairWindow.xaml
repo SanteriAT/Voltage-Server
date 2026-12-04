@@ -1,0 +1,49 @@
+<Window x:Class="VoltageServer.PairWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pair a phone" Width="860" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Icon="pack://application:,,,/Assets/VoltageServer.ico">
+    <StackPanel Margin="28,22,28,24">
+        <TextBlock Text="PAIR A PHONE" Style="{StaticResource Overline}" />
+        <TextBlock Text="Scan the code with the Voltage app" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0"
+                   Text="On the phone: sign-in screen → Server → Change → Scan QR code. Or type the address and code instead. The code works once, only for the next 10 minutes, and lets the phone check that it's really talking to this server." />
+
+        <Grid Margin="0,18,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <!-- QR code: always black on white so phone cameras read it in either theme. -->
+            <Border x:Name="QrFrame" Background="White" CornerRadius="14" Padding="10" BorderThickness="1" BorderBrush="#33808080"
+                    VerticalAlignment="Top">
+                <Image x:Name="QrImage" Width="250" Height="250" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+            </Border>
+
+            <StackPanel Grid.Column="1" Margin="24,0,0,0">
+                <TextBlock Text="OR TYPE THESE" Style="{StaticResource Overline}" />
+                <TextBlock Text="Server address" Style="{StaticResource FieldLabel}" Margin="0,4,0,2" />
+                <TextBox x:Name="AddressText" IsReadOnly="True" FontFamily="Consolas" FontSize="20" BorderThickness="0" Background="Transparent" />
+                <TextBlock x:Name="AddressHint" Style="{StaticResource Muted}" FontSize="12" />
+
+                <TextBlock Text="Pairing code" Style="{StaticResource FieldLabel}" Margin="0,16,0,4" />
+                <Border CornerRadius="12" Padding="14,10" BorderThickness="1" BorderBrush="{StaticResource AccentBrush}">
+                    <TextBox x:Name="CodeText" IsReadOnly="True" FontFamily="Consolas" FontSize="28" FontWeight="SemiBold"
+                             HorizontalAlignment="Center" BorderThickness="0" Background="Transparent" />
+                </Border>
+                <TextBlock x:Name="ExpiryText" Style="{StaticResource Muted}" Margin="0,8,0,0" HorizontalAlignment="Center" />
+                <TextBlock x:Name="ResultText" FontSize="16" FontWeight="SemiBold" Margin="0,10,0,0" HorizontalAlignment="Center"
+                           Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <DockPanel Margin="0,22,0,0">
+            <Button DockPanel.Dock="Left" Content="Copy address and code" Click="Copy_Click" Padding="14,6" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CancelCodeButton" Content="Cancel code" Click="CancelCode_Click" Padding="14,6" Margin="0,0,8,0" />
+                <Button x:Name="CloseButton" Content="Close" Click="Close_Click" IsDefault="True" Padding="22,6" />
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+</Window>

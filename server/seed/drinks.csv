@@ -1,0 +1,294 @@
+id,name,brand,flavor,caffeine_mg,volume_ml,sugar_free,caffeine_free,color,image
+bad-dog,Bad Dog,Bad Dog,,0,0,false,false,#1E3A8A,drink_images/bad-dog.jpg
+battery-carnival,Battery Carnival,Battery,Carnival,0,0,false,false,#111827,drink_images/battery-carnival.jpg
+battery-exotic-fruits,Battery Exotic Fruits,Battery,Exotic Fruits,0,0,true,false,#111827,drink_images/battery-exotic-fruits.jpg
+battery-juiced-bright-sour-apple,Battery Juiced Bright Sour Apple,Battery,Juiced Bright Sour Apple,0,0,false,false,#111827,drink_images/battery-juiced-bright-sour-apple.jpg
+battery-juiced-euphoria-raspberry-lemon,Battery Juiced Euphoria Raspberry Lemon,Battery,Juiced Euphoria Raspberry Lemon,0,0,false,false,#111827,drink_images/battery-juiced-euphoria-raspberry-lemon.jpg
+battery-jungled,Battery Jungled,Battery,Jungled,0,0,false,false,#111827,drink_images/battery-jungled.jpg
+battery-lemon-plus-lime,Battery Lemon + Lime,Battery,Lemon + Lime,0,0,true,false,#111827,drink_images/battery-lemon-plus-lime.jpg
+battery-mandarin-and-tangerine,Battery Mandarin&Tangerine,Battery,Mandarin&Tangerine,0,0,true,false,#111827,drink_images/battery-mandarin-and-tangerine.jpg
+battery-mango-lime,Battery Mango-Lime,Battery,Mango-Lime,0,0,true,false,#111827,drink_images/battery-mango-lime.jpg
+battery-nova,Battery Nova,Battery,Nova,0,0,false,false,#111827,drink_images/battery-nova.jpg
+battery-original,Battery Original,Battery,Original,0,0,false,false,#111827,drink_images/battery-original.jpg
+battery-peach-raspberry,Battery Peach Raspberry,Battery,Peach Raspberry,0,0,false,false,#111827,drink_images/battery-peach-raspberry.jpg
+battery-peachberry,Battery Peachberry,Battery,Peachberry,0,0,false,false,#111827,drink_images/battery-peachberry.jpg
+battery-pear-plus-berry,Battery Pear + Berry,Battery,Pear + Berry,0,0,true,false,#111827,drink_images/battery-pear-plus-berry.jpg
+battery-pinkpine,Battery Pinkpine,Battery,Pinkpine,0,0,false,false,#111827,drink_images/battery-pinkpine.jpg
+battery-pixie,Battery Pixie,Battery,Pixie,0,0,false,false,#111827,drink_images/battery-pixie.jpg
+battery-plus-immunity-lemon-yuzu,Battery Plus Immunity Lemon/Yuzu,Battery,Plus Immunity Lemon/Yuzu,0,0,true,false,#111827,drink_images/battery-plus-immunity-lemon-yuzu.jpg
+battery-plus-mango-and-dragonfruit,Battery Plus Mango&Dragonfruit,Battery,Plus Mango&Dragonfruit,0,0,true,false,#111827,drink_images/battery-plus-mango-and-dragonfruit.jpg
+battery-plus-focus-pomegranate-and-blueberry,Battery Plus Focus Pomegranate&Blueberry,Battery,Plus Focus Pomegranate&Blueberry,0,0,true,false,#111827,drink_images/battery-plus-focus-pomegranate-and-blueberry.jpg
+battery-remix-strawberry-lime,Battery Remix (Strawberry Lime),Battery,Remix (Strawberry Lime),0,0,false,false,#111827,drink_images/battery-remix-strawberry-lime.jpg
+battery-remix-22,Battery Remix 22,Battery,Remix 22,0,0,false,false,#111827,drink_images/battery-remix-22.jpg
+battery-remix-24,Battery Remix 24,Battery,Remix 24,0,0,false,false,#111827,drink_images/battery-remix-24.jpg
+battery-split,Battery Split,Battery,Split,0,0,false,false,#111827,drink_images/battery-split.jpg
+battery-whirl,Battery Whirl,Battery,Whirl,0,0,false,false,#111827,drink_images/battery-whirl.jpg
+boom,BOOM!,BOOM!,,0,0,false,false,#A855F7,drink_images/boom.jpg
+burn-original,Burn Original,Burn,Original,0,0,false,false,#9CA3AF,drink_images/burn-original.jpg
+c4-frozen-bombsicle,C4 Frozen Bombsicle,C4,Frozen Bombsicle,0,0,true,false,#EF4444,drink_images/c4-frozen-bombsicle.jpg
+c4-mango,C4 Mango,C4,Mango,0,0,true,false,#EF4444,drink_images/c4-mango.jpg
+c4-millions-strawberry,C4 Millions Strawberry,C4,Millions Strawberry,0,0,true,false,#EF4444,drink_images/c4-millions-strawberry.jpg
+c4-red-berry-and-yuzu,C4 Red Berry & Yuzu,C4,Red Berry & Yuzu,0,0,true,false,#EF4444,drink_images/c4-red-berry-and-yuzu.jpg
+c4-twister-pineapple,C4 Twister Pineapple,C4,Twister Pineapple,0,0,true,false,#EF4444,drink_images/c4-twister-pineapple.jpg
+celsius-astro-vibe,Celsius Astro Vibe,Celsius,Astro Vibe,0,0,true,false,#F97316,drink_images/celsius-astro-vibe.jpg
+celsius-cosmic-vibe,Celsius Cosmic Vibe,Celsius,Cosmic Vibe,0,0,true,false,#F97316,drink_images/celsius-cosmic-vibe.jpg
+celsius-dragon-fruit,Celsius Dragon Fruit,Celsius,Dragon Fruit,0,0,true,false,#F97316,drink_images/celsius-dragon-fruit.jpg
+celsius-jungle-vibe,Celsius Jungle Vibe,Celsius,Jungle Vibe,0,0,true,false,#F97316,drink_images/celsius-jungle-vibe.jpg
+celsius-oasis-vibe,Celsius Oasis Vibe,Celsius,Oasis Vibe,0,0,true,false,#F97316,drink_images/celsius-oasis-vibe.jpg
+celsius-orange-rush,Celsius Orange Rush,Celsius,Orange Rush,0,0,true,false,#F97316,drink_images/celsius-orange-rush.jpg
+celsius-pear-limeade,Celsius Pear Limeade,Celsius,Pear Limeade,0,0,true,false,#F97316,drink_images/celsius-pear-limeade.jpg
+celsius-playa-vibe,Celsius Playa Vibe,Celsius,Playa Vibe,0,0,true,false,#F97316,drink_images/celsius-playa-vibe.jpg
+celsius-sparkling-mango-lemonade,Celsius Sparkling Mango Lemonade,Celsius,Sparkling Mango Lemonade,0,0,true,false,#F97316,drink_images/celsius-sparkling-mango-lemonade.jpg
+celsius-strawberry-lemonade,Celsius Strawberry Lemonade,Celsius,Strawberry Lemonade,0,0,true,false,#F97316,drink_images/celsius-strawberry-lemonade.jpg
+celsius-summer-vibe-raspberry-peach,Celsius Summer Vibe Raspberry-Peach,Celsius,Summer Vibe Raspberry-Peach,0,0,true,false,#F97316,drink_images/celsius-summer-vibe-raspberry-peach.jpg
+celsius-volt-vibe,Celsius Volt Vibe,Celsius,Volt Vibe,0,0,true,false,#F97316,drink_images/celsius-volt-vibe.jpg
+clean-mansikka,Clean Mansikka,Clean,Mansikka,0,0,true,false,#22C55E,drink_images/clean-mansikka.jpg
+clean-persikka-and-mango,Clean Persikka&Mango,Clean,Persikka&Mango,0,0,true,false,#22C55E,drink_images/clean-persikka-and-mango.jpg
+cult-original,Cult Original,Cult,Original,0,0,false,false,#1E3A8A,drink_images/cult-original.jpg
+diablo-ultimate-energy-drink,Diablo Ultimate Energy Drink,Diablo,Ultimate Energy Drink,0,0,true,false,#A855F7,drink_images/diablo-ultimate-energy-drink.jpg
+dop3-blue-raspberry,DOP3 Blue Raspberry,DOP3,Blue Raspberry,0,0,true,false,#60A5FA,drink_images/dop3-blue-raspberry.jpg
+dop3-fizzy-bubble,DOP3 Fizzy Bubble,DOP3,Fizzy Bubble,0,0,true,false,#60A5FA,drink_images/dop3-fizzy-bubble.jpg
+dop3-watermelon-mango,DOP3 Watermelon Mango,DOP3,Watermelon Mango,0,0,true,false,#60A5FA,drink_images/dop3-watermelon-mango.jpg
+ed-blueberry,ED Blueberry,ED,Blueberry,0,0,false,false,#06B6D4,drink_images/ed-blueberry.jpg
+ed-double-caffeine,ED Double Caffeine,ED,Double Caffeine,0,0,true,false,#06B6D4,drink_images/ed-double-caffeine.jpg
+ed-dragon-fruit,ED Dragon fruit,ED,Dragon fruit,0,0,false,false,#06B6D4,drink_images/ed-dragon-fruit.jpg
+ed-extra-caffeine-lime,ED Extra Caffeine Lime,ED,Extra Caffeine Lime,0,0,true,false,#06B6D4,drink_images/ed-extra-caffeine-lime.jpg
+ed-hydrated-blue-raspberry,ED HydratED Blue Raspberry,ED,HydratED Blue Raspberry,0,0,false,false,#06B6D4,drink_images/ed-hydrated-blue-raspberry.jpg
+ed-hydrated-pink-pomelo,ED HydratED Pink Pomelo,ED,HydratED Pink Pomelo,0,0,false,false,#06B6D4,drink_images/ed-hydrated-pink-pomelo.jpg
+ed-hydrated-tropical,ED HydratED Tropical,ED,HydratED Tropical,0,0,false,false,#06B6D4,drink_images/ed-hydrated-tropical.jpg
+ed-original,ED Original,ED,Original,0,0,false,false,#06B6D4,drink_images/ed-original.jpg
+ed-passion-boost,ED Passion Boost,ED,Passion Boost,0,0,true,false,#06B6D4,drink_images/ed-passion-boost.jpg
+ed-peach,ED Peach,ED,Peach,0,0,true,false,#06B6D4,drink_images/ed-peach.jpg
+ed-pineapple,ED Pineapple,ED,Pineapple,0,0,false,false,#06B6D4,drink_images/ed-pineapple.jpg
+ed-pinkberry,ED Pinkberry,ED,Pinkberry,0,0,true,false,#06B6D4,drink_images/ed-pinkberry.jpg
+ed-raspberry,ED Raspberry,ED,Raspberry,0,0,false,false,#06B6D4,drink_images/ed-raspberry.jpg
+energia-wild-strawberry-flavored-energy-drink,ENERGIA Wild Strawberry Flavored Energy Drink,ENERGIA,Wild Strawberry Flavored Energy Drink,0,0,false,false,#F97316,drink_images/energia-wild-strawberry-flavored-energy-drink.jpg
+es,ES,ES,,0,0,false,false,#60A5FA,drink_images/es.jpg
+es-berries,ES Berries,ES,Berries,0,0,false,false,#60A5FA,drink_images/es-berries.jpg
+frank-s-energy-and-sports-drink,Frank's Energy & Sports Drink,Frank's,Energy & Sports Drink,0,0,false,false,#E11D48,drink_images/frank-s-energy-and-sports-drink.jpg
+freeway-pineapple-and-lime,Freeway Pineapple & Lime,Freeway,Pineapple & Lime,0,0,true,false,#F97316,drink_images/freeway-pineapple-and-lime.jpg
+freeway-raspberry,Freeway Raspberry,Freeway,Raspberry,0,0,true,false,#F97316,drink_images/freeway-raspberry.jpg
+froosh-peach-and-passion-fruit,Froosh Peach & Passion Fruit,Froosh,Peach & Passion Fruit,0,0,false,false,#A855F7,drink_images/froosh-peach-and-passion-fruit.jpg
+froosh-raspberry,Froosh Raspberry,Froosh,Raspberry,0,0,false,false,#A855F7,drink_images/froosh-raspberry.jpg
+fun-light-vitamin-boost-raspberry-rush,Fun Light Vitamin Boost Raspberry Rush,Fun Light,Vitamin Boost Raspberry Rush,0,0,true,false,#84CC16,drink_images/fun-light-vitamin-boost-raspberry-rush.jpg
+gaam-blackberry-yuzu,GAAM Blackberry Yuzu,GAAM,Blackberry Yuzu,0,0,true,false,#7C3AED,drink_images/gaam-blackberry-yuzu.jpg
+gaam-blueberry-and-raspberry,GAAM Blueberry & Raspberry,GAAM,Blueberry & Raspberry,0,0,true,false,#7C3AED,drink_images/gaam-blueberry-and-raspberry.jpg
+gaam-elderberry-flader,GAAM Elderberry (Fläder),GAAM,Elderberry (Fläder),0,0,true,false,#7C3AED,drink_images/gaam-elderberry-flader.jpg
+gaam-kiwi,GAAM Kiwi,GAAM,Kiwi,0,0,true,false,#7C3AED,drink_images/gaam-kiwi.jpg
+gaam-mango-passion,GAAM Mango Passion,GAAM,Mango Passion,0,0,true,false,#7C3AED,drink_images/gaam-mango-passion.jpg
+gaam-orange-rhubarb,GAAM Orange Rhubarb,GAAM,Orange Rhubarb,0,0,true,false,#7C3AED,drink_images/gaam-orange-rhubarb.jpg
+gaam-pear,GAAM Pear,GAAM,Pear,0,0,true,false,#7C3AED,drink_images/gaam-pear.jpg
+gaam-pineberry,GAAM Pineberry,GAAM,Pineberry,0,0,true,false,#7C3AED,drink_images/gaam-pineberry.jpg
+gaam-strawberry-and-pineapple,GAAM Strawberry & Pineapple,GAAM,Strawberry & Pineapple,0,0,true,false,#7C3AED,drink_images/gaam-strawberry-and-pineapple.jpg
+gaam-white-peach,GAAM White Peach,GAAM,White Peach,0,0,true,false,#7C3AED,drink_images/gaam-white-peach.jpg
+gaam-wild-strawberry,GAAM Wild Strawberry,GAAM,Wild Strawberry,0,0,true,false,#7C3AED,drink_images/gaam-wild-strawberry.jpg
+ghost-blue-raspberry,Ghost Blue Raspberry,Ghost,Blue Raspberry,0,0,true,false,#14B8A6,drink_images/ghost-blue-raspberry.jpg
+hell-a-i,Hell A.I.,Hell,A.I.,0,0,false,false,#DC2626,drink_images/hell-a-i.jpg
+hell-black-cherry,Hell Black Cherry,Hell,Black Cherry,0,0,false,false,#DC2626,drink_images/hell-black-cherry.jpg
+hell-chillin-guarana-mango,Hell Chillin Guarana-Mango,Hell,Chillin Guarana-Mango,0,0,false,false,#DC2626,drink_images/hell-chillin-guarana-mango.jpg
+hell-groovy-grapefruit,Hell Groovy Grapefruit,Hell,Groovy Grapefruit,0,0,false,false,#DC2626,drink_images/hell-groovy-grapefruit.jpg
+hell-ice-cool-arctic-pear,Hell Ice Cool Arctic Pear,Hell,Ice Cool Arctic Pear,0,0,false,false,#DC2626,drink_images/hell-ice-cool-arctic-pear.jpg
+hell-ice-cool-red-orange,Hell Ice Cool Red Orange,Hell,Ice Cool Red Orange,0,0,false,false,#DC2626,drink_images/hell-ice-cool-red-orange.jpg
+hell-strong-apple,Hell Strong Apple,Hell,Strong Apple,0,0,false,false,#DC2626,drink_images/hell-strong-apple.jpg
+hell-strong-red-grape,Hell Strong Red Grape,Hell,Strong Red Grape,0,0,false,false,#DC2626,drink_images/hell-strong-red-grape.jpg
+hell-strong-watermelon,Hell Strong Watermelon,Hell,Strong Watermelon,0,0,false,false,#DC2626,drink_images/hell-strong-watermelon.jpg
+hell-zero-red-currant-and-grapefruit,Hell Zero Red Currant and Grapefruit,Hell,Zero Red Currant and Grapefruit,0,0,true,false,#DC2626,drink_images/hell-zero-red-currant-and-grapefruit.jpg
+hell-zero-strawberry,Hell Zero Strawberry,Hell,Zero Strawberry,0,0,true,false,#DC2626,drink_images/hell-zero-strawberry.jpg
+i-am-fucked-up-energy-drink-flavour,I Am Fucked Up Energy Drink Flavour,I Am Fucked Up,Energy Drink Flavour,0,0,true,false,#14B8A6,drink_images/i-am-fucked-up-energy-drink-flavour.jpg
+jaffa-booster-ananas,Jaffa Booster Ananas,Jaffa Booster,Ananas,0,0,true,false,#A855F7,drink_images/jaffa-booster-ananas.jpg
+jaffa-booster-appelsiini,Jaffa Booster Appelsiini,Jaffa Booster,Appelsiini,0,0,true,false,#A855F7,drink_images/jaffa-booster-appelsiini.jpg
+jaffa-booster-vihrea-mandariini,Jaffa Booster Vihreä Mandariini,Jaffa Booster,Vihreä Mandariini,0,0,false,false,#A855F7,drink_images/jaffa-booster-vihrea-mandariini.jpg
+jr-energy-summer-vibes,JR Energy Summer Vibes,JR Energy,Summer Vibes,0,0,true,false,#FB923C,drink_images/jr-energy-summer-vibes.jpg
+juissi-energy-sekamehu,Juissi Energy Sekamehu,Juissi,Sekamehu,0,0,false,false,#A855F7,drink_images/juissi-energy-sekamehu.jpg
+juissi-energy-vesimeloni,Juissi Energy Vesimeloni,Juissi,Vesimeloni,0,0,true,false,#A855F7,drink_images/juissi-energy-vesimeloni.jpg
+kili-cascara-mango-ananas,Kili Cascara-Mango-Ananas,Kili,Cascara-Mango-Ananas,0,0,false,false,#A855F7,drink_images/kili-cascara-mango-ananas.jpg
+kili-cascara-vadelma,Kili Cascara-Vadelma,Kili,Cascara-Vadelma,0,0,false,false,#A855F7,drink_images/kili-cascara-vadelma.jpg
+kili-cascara-yuzu-sitruuna,Kili Cascara-Yuzu-Sitruuna,Kili,Cascara-Yuzu-Sitruuna,0,0,false,false,#A855F7,drink_images/kili-cascara-yuzu-sitruuna.jpg
+kong-stong-juiced-mango,Kong Stong Juiced Mango,Kong Strong,Juiced Mango,0,0,false,false,#84CC16,drink_images/kong-stong-juiced-mango.jpg
+kong-strong,Kong Strong,Kong Strong,,0,0,false,false,#84CC16,drink_images/kong-strong.jpg
+kong-strong-colossus-guava-flavour,Kong Strong Colossus Guava Flavour,Kong Strong,Colossus Guava Flavour,0,0,false,false,#84CC16,drink_images/kong-strong-colossus-guava-flavour.jpg
+kong-strong-colossus-zero-sugar,Kong Strong Colossus Zero Sugar,Kong Strong,Colossus Zero Sugar,0,0,true,false,#84CC16,drink_images/kong-strong-colossus-zero-sugar.jpg
+kong-strong-sokeriton,Kong Strong Sokeriton,Kong Strong,Sokeriton,0,0,true,false,#84CC16,drink_images/kong-strong-sokeriton.jpg
+latitude-65-retki-vadelma,Latitude 65 Retki (Vadelma),Latitude 65,Retki (Vadelma),0,0,true,false,#EC4899,drink_images/latitude-65-retki-vadelma.jpg
+levi-roots-caribbean-crush,Levi Roots Caribbean Crush,Levi Roots,Caribbean Crush,0,0,false,false,#EC4899,drink_images/levi-roots-caribbean-crush.jpg
+levi-roots-jamaican-sunset,Levi Roots Jamaican Sunset,Levi Roots,Jamaican Sunset,0,0,false,false,#EC4899,drink_images/levi-roots-jamaican-sunset.jpg
+lucozade-cherry-blast,Lucozade Cherry Blast,Lucozade,Cherry Blast,0,0,false,false,#9CA3AF,drink_images/lucozade-cherry-blast.jpg
+lucozade-original,Lucozade Original,Lucozade,Original,0,0,false,false,#9CA3AF,drink_images/lucozade-original.jpg
+mad-croc-cola,Mad Croc Cola,Mad Croc,Cola,0,0,false,false,#F43F5E,drink_images/mad-croc-cola.jpg
+mad-croc-original,Mad Croc Original,Mad Croc,Original,0,0,false,false,#F43F5E,drink_images/mad-croc-original.jpg
+mad-croc-sugarfree,Mad Croc Sugarfree,Mad Croc,Sugarfree,0,0,true,false,#F43F5E,drink_images/mad-croc-sugarfree.jpg
+maxx-circus-pinneberry-and-guava,Maxx Circus Pinneberry & Guava,Maxx Circus,Pinneberry & Guava,0,0,false,false,#EC4899,drink_images/maxx-circus-pinneberry-and-guava.jpg
+mega-force-juiced-mango,Mega Force Juiced Mango,Mega Force,Juiced Mango,0,0,false,false,#FB923C,drink_images/mega-force-juiced-mango.jpg
+mega-force-original,Mega Force Original,Mega Force,Original,0,0,false,false,#FB923C,drink_images/mega-force-original.jpg
+mega-force-solar-citrus,Mega Force Solar Citrus,Mega Force,Solar Citrus,0,0,true,false,#FB923C,drink_images/mega-force-solar-citrus.jpg
+megaforce-cosmic-berry,Megaforce Cosmic Berry,Mega Force,Cosmic Berry,0,0,false,false,#FB923C,drink_images/megaforce-cosmic-berry.jpg
+monster-energy-strawberry-shot,Monster Energy Strawberry Shot,Monster,Energy Strawberry Shot,0,0,false,false,#22C55E,drink_images/monster-energy-strawberry-shot.jpg
+monster-java-irish-creme,Monster Java Irish Crème,Monster,Java Irish Crème,0,0,false,false,#22C55E,drink_images/monster-java-irish-creme.jpg
+monster-juice-aussie-lemonade,Monster Juice Aussie Lemonade,Monster,Juice Aussie Lemonade,0,0,false,false,#22C55E,drink_images/monster-juice-aussie-lemonade.jpg
+monster-juice-rio-punch,Monster Juice Rio Punch,Monster,Juice Rio Punch,0,0,false,false,#22C55E,drink_images/monster-juice-rio-punch.jpg
+monster-juice-strawberry-lemonade,Monster Juice Strawberry Lemonade,Monster,Juice Strawberry Lemonade,0,0,false,false,#22C55E,drink_images/monster-juice-strawberry-lemonade.jpg
+monster-juice-viking-berry,Monster Juice Viking Berry,Monster,Juice Viking Berry,0,0,false,false,#22C55E,drink_images/monster-juice-viking-berry.jpg
+monster-juice-voodoo-grape,Monster Juice Voodoo Grape,Monster,Juice Voodoo Grape,0,0,false,false,#22C55E,drink_images/monster-juice-voodoo-grape.jpg
+monster-lando-norris,Monster Lando Norris,Monster,Lando Norris,0,0,true,false,#22C55E,drink_images/monster-lando-norris.jpg
+monster-full-throttle,Monster Full Throttle,Monster,Full Throttle,0,0,true,false,#22C55E,drink_images/monster-full-throttle.jpg
+monster-mule,Monster Mule,Monster,Mule,0,0,true,false,#22C55E,drink_images/monster-mule.jpg
+monster-original,Monster Original,Monster,Original,0,0,false,false,#22C55E,drink_images/monster-original.jpg
+monster-pacific-punch,Monster Pacific Punch,Monster,Pacific Punch,0,0,false,false,#22C55E,drink_images/monster-pacific-punch.jpg
+monster-pipeline-punch,Monster Pipeline Punch,Monster,Pipeline Punch,0,0,false,false,#22C55E,drink_images/monster-pipeline-punch.jpg
+monster-reserve-orange-dreamsicle,Monster Reserve Orange Dreamsicle,Monster,Reserve Orange Dreamsicle,0,0,false,false,#22C55E,drink_images/monster-reserve-orange-dreamsicle.jpg
+monster-rossi-vr46-the-doctor,Monster Rossi VR46 The Doctor,Monster,Rossi VR46 The Doctor,0,0,false,false,#22C55E,drink_images/monster-rossi-vr46-the-doctor.jpg
+monster-rossi-vr46-zero-sugar,Monster Rossi VR46 Zero Sugar,Monster,Rossi VR46 Zero Sugar,0,0,true,false,#22C55E,drink_images/monster-rossi-vr46-zero-sugar.jpg
+monster-ultra-black,Monster Ultra Black,Monster,Ultra Black,0,0,true,false,#22C55E,drink_images/monster-ultra-black.jpg
+monster-ultra-blue-hawaiian,Monster Ultra Blue Hawaiian,Monster,Ultra Blue Hawaiian,0,0,true,false,#22C55E,drink_images/monster-ultra-blue-hawaiian.jpg
+monster-ultra-citra,Monster Ultra Citra,Monster,Ultra Citra,0,0,true,false,#22C55E,drink_images/monster-ultra-citra.jpg
+monster-ultra-fantasy,Monster Ultra Fantasy,Monster,Ultra Fantasy,0,0,true,false,#22C55E,drink_images/monster-ultra-fantasy.jpg
+monster-ultra-fiesta-mango,Monster Ultra Fiesta Mango,Monster,Ultra Fiesta Mango,0,0,true,false,#22C55E,drink_images/monster-ultra-fiesta-mango.jpg
+monster-ultra-golden-pineapple,Monster Ultra Golden Pineapple,Monster,Ultra Golden Pineapple,0,0,true,false,#22C55E,drink_images/monster-ultra-golden-pineapple.jpg
+monster-ultra-paradise,Monster Ultra Paradise,Monster,Ultra Paradise,0,0,true,false,#22C55E,drink_images/monster-ultra-paradise.jpg
+monster-ultra-punk-punch,Monster Ultra Punk Punch,Monster,Ultra Punk Punch,0,0,true,false,#22C55E,drink_images/monster-ultra-punk-punch.jpg
+monster-ultra-red,Monster Ultra Red,Monster,Ultra Red,0,0,true,false,#22C55E,drink_images/monster-ultra-red.jpg
+monster-ultra-red-white-and-blue-razz,Monster Ultra Red White & Blue Razz,Monster,Ultra Red White & Blue Razz,0,0,true,false,#22C55E,drink_images/monster-ultra-red-white-and-blue-razz.jpg
+monster-ultra-rosa,Monster Ultra Rosá,Monster,Ultra Rosá,0,0,true,false,#22C55E,drink_images/monster-ultra-rosa.jpg
+monster-ultra-strawberry-dreams,Monster Ultra Strawberry Dreams,Monster,Ultra Strawberry Dreams,0,0,true,false,#22C55E,drink_images/monster-ultra-strawberry-dreams.jpg
+monster-ultra-vice-guava,Monster Ultra Vice Guava,Monster,Ultra Vice Guava,0,0,true,false,#22C55E,drink_images/monster-ultra-vice-guava.jpg
+monster-ultra-violet,Monster Ultra Violet,Monster,Ultra Violet,0,0,true,false,#22C55E,drink_images/monster-ultra-violet.jpg
+monster-ultra-white,Monster Ultra White,Monster,Ultra White,0,0,true,false,#22C55E,drink_images/monster-ultra-white.jpg
+monster-ultra-wild-passion,Monster Ultra Wild Passion,Monster,Ultra Wild Passion,0,0,true,false,#22C55E,drink_images/monster-ultra-wild-passion.jpg
+myrttisen-limenmakuinen,Myrttisen Limenmakuinen,Myrttisen,Limenmakuinen,0,0,true,false,#EAB308,drink_images/myrttisen-limenmakuinen.jpg
+nocco-apple,NOCCO Apple,NOCCO,Apple,0,0,true,false,#FACC15,drink_images/nocco-apple.jpg
+nocco-arancia,NOCCO Arancia,NOCCO,Arancia,0,0,true,false,#FACC15,drink_images/nocco-arancia.jpg
+nocco-berruba,NOCCO Berruba,NOCCO,Berruba,0,0,true,false,#FACC15,drink_images/nocco-berruba.jpg
+nocco-black-orange,NOCCO Black Orange,NOCCO,Black Orange,0,0,true,false,#FACC15,drink_images/nocco-black-orange.jpg
+nocco-blue-raspberry,NOCCO Blue Raspberry,NOCCO,Blue Raspberry,0,0,true,false,#FACC15,drink_images/nocco-blue-raspberry.jpg
+nocco-blueberry,NOCCO Blueberry,NOCCO,Blueberry,0,0,true,false,#FACC15,drink_images/nocco-blueberry.jpg
+nocco-caribbean,NOCCO Caribbean,NOCCO,Caribbean,0,0,true,false,#FACC15,drink_images/nocco-caribbean.jpg
+nocco-carnival,NOCCO Carnival,NOCCO,Carnival,0,0,true,false,#FACC15,drink_images/nocco-carnival.jpg
+nocco-cassis,NOCCO Cassis,NOCCO,Cassis,0,0,true,false,#FACC15,drink_images/nocco-cassis.jpg
+nocco-electrolyte-blood-orange,NOCCO Electrolyte Blood Orange,NOCCO,Electrolyte Blood Orange,0,0,true,false,#FACC15,drink_images/nocco-electrolyte-blood-orange.jpg
+nocco-electrolyte-lemon-lime,NOCCO Electrolyte Lemon Lime,NOCCO,Electrolyte Lemon Lime,0,0,true,false,#FACC15,drink_images/nocco-electrolyte-lemon-lime.jpg
+nocco-focus-grand-sour,NOCCO Focus Grand Sour,NOCCO,Focus Grand Sour,0,0,true,false,#FACC15,drink_images/nocco-focus-grand-sour.jpg
+nocco-focus-guavo,NOCCO Focus Guavo,NOCCO,Focus Guavo,0,0,true,false,#FACC15,drink_images/nocco-focus-guavo.jpg
+nocco-focus-passionite,Nocco Focus Passionite,NOCCO,Focus Passionite,0,0,true,false,#FACC15,drink_images/nocco-focus-passionite.jpg
+nocco-focus-pearade,NOCCO Focus Pearade,NOCCO,Focus Pearade,0,0,true,false,#FACC15,drink_images/nocco-focus-pearade.jpg
+nocco-focus-ramonade,NOCCO Focus Ramonade,NOCCO,Focus Ramonade,0,0,true,false,#FACC15,drink_images/nocco-focus-ramonade.jpg
+nocco-focus-raspberry-blast,NOCCO Focus Raspberry Blast,NOCCO,Focus Raspberry Blast,0,0,true,false,#FACC15,drink_images/nocco-focus-raspberry-blast.jpg
+nocco-focus-stellar-blend,NOCCO Focus Stellar Blend,NOCCO,Focus Stellar Blend,0,0,true,false,#FACC15,drink_images/nocco-focus-stellar-blend.jpg
+nocco-focus-the-berries,NOCCO Focus The Berries,NOCCO,Focus The Berries,0,0,true,false,#FACC15,drink_images/nocco-focus-the-berries.jpg
+nocco-golden-era-kiwi-strawberry,NOCCO Golden Era Kiwi/Strawberry,NOCCO,Golden Era Kiwi/Strawberry,0,0,true,false,#FACC15,drink_images/nocco-golden-era-kiwi-strawberry.jpg
+nocco-golden-soleil-exotic-raspberry,NOCCO Golden Soleil / Exotic Raspberry,NOCCO,Golden Soleil / Exotic Raspberry,0,0,true,false,#FACC15,drink_images/nocco-golden-soleil-exotic-raspberry.jpg
+nocco-goldiberry,NOCCO Goldiberry,NOCCO,Goldiberry,0,0,true,false,#FACC15,drink_images/nocco-goldiberry.jpg
+nocco-ice-soda,NOCCO Ice Soda,NOCCO,Ice Soda,0,0,true,false,#FACC15,drink_images/nocco-ice-soda.jpg
+nocco-juicy-ruby,NOCCO Juicy Ruby,NOCCO,Juicy Ruby,0,0,true,false,#FACC15,drink_images/nocco-juicy-ruby.jpg
+nocco-julmust,NOCCO Julmust,NOCCO,Julmust,0,0,true,false,#FACC15,drink_images/nocco-julmust.jpg
+nocco-limon-del-sol,NOCCO Limon Del Sol,NOCCO,Limon Del Sol,0,0,true,false,#FACC15,drink_images/nocco-limon-del-sol.jpg
+nocco-mango,NOCCO Mango,NOCCO,Mango,0,0,true,false,#FACC15,drink_images/nocco-mango.jpg
+nocco-melon-blast,NOCCO Melon Blast,NOCCO,Melon Blast,0,0,true,false,#FACC15,drink_images/nocco-melon-blast.jpg
+nocco-miami-strawberry,NOCCO Miami Strawberry,NOCCO,Miami Strawberry,0,0,true,false,#FACC15,drink_images/nocco-miami-strawberry.jpg
+nocco-peachango,NOCCO Peachango,NOCCO,Peachango,0,0,true,true,#FACC15,drink_images/nocco-peachango.jpg
+nocco-pear,NOCCO Pear,NOCCO,Pear,0,0,true,false,#FACC15,drink_images/nocco-pear.jpg
+nocco-pomelo-citrus,Nocco Pomelo/Citrus,NOCCO,Pomelo/Citrus,0,0,true,false,#FACC15,drink_images/nocco-pomelo-citrus.jpg
+nocco-rudolf-s-julapple,NOCCO Rudolf's Juläpple,NOCCO,Rudolf's Juläpple,0,0,true,false,#FACC15,drink_images/nocco-rudolf-s-julapple.jpg
+nocco-san-citro,NOCCO San Citro,NOCCO,San Citro,0,0,true,false,#FACC15,drink_images/nocco-san-citro.jpg
+nocco-skum-hare,NOCCO Skum Hare,NOCCO,Skum Hare,0,0,true,false,#FACC15,drink_images/nocco-skum-hare.jpg
+nocco-skum-nisse,NOCCO Skum Nisse,NOCCO,Skum Nisse,0,0,true,false,#FACC15,drink_images/nocco-skum-nisse.jpg
+nocco-skum-tomte,NOCCO Skum Tomte,NOCCO,Skum Tomte,0,0,true,false,#FACC15,drink_images/nocco-skum-tomte.jpg
+nocco-sunny-soda,NOCCO Sunny Soda,NOCCO,Sunny Soda,0,0,true,false,#FACC15,drink_images/nocco-sunny-soda.jpg
+oshee-apple-lemon,Oshee Apple-Lemon,OSHEE,Apple-Lemon,0,0,true,false,#0EA5E9,drink_images/oshee-apple-lemon.jpg
+oshee-kiwi-guava,OSHEE Kiwi-Guava,OSHEE,Kiwi-Guava,0,0,true,false,#0EA5E9,drink_images/oshee-kiwi-guava.jpg
+oshee-orange-flavour-plus-caffeine,OSHEE Orange flavour + caffeine,OSHEE,Orange flavour + caffeine,0,0,true,false,#0EA5E9,drink_images/oshee-orange-flavour-plus-caffeine.jpg
+oshee-peach,OSHEE Peach,OSHEE,Peach,0,0,true,false,#0EA5E9,drink_images/oshee-peach.jpg
+oshee-raspberry,OSHEE Raspberry,OSHEE,Raspberry,0,0,true,false,#0EA5E9,drink_images/oshee-raspberry.jpg
+oshee-raspberry-mikael-gabriel,OSHEE Raspberry (Mikael Gabriel),OSHEE,Raspberry (Mikael Gabriel),0,0,true,false,#0EA5E9,drink_images/oshee-raspberry-mikael-gabriel.jpg
+pandy-raspberry,Pändy Raspberry,Pändy,Raspberry,0,0,true,false,#1E3A8A,drink_images/pandy-raspberry.jpg
+pirkka-bcaa-paaryna-omena,Pirkka BCAA Päärynä/Omena,Pirkka,BCAA Päärynä/Omena,0,0,true,false,#84CC16,drink_images/pirkka-bcaa-paaryna-omena.jpg
+playboy-naughty-berry,Playboy Naughty Berry,Playboy,Naughty Berry,0,0,false,false,#EC4899,drink_images/playboy-naughty-berry.jpg
+playboy-razz-bunny,Playboy Razz Bunny,Playboy,Razz Bunny,0,0,false,false,#EC4899,drink_images/playboy-razz-bunny.jpg
+playboy-sexy-peaches,Playboy Sexy Peaches,Playboy,Sexy Peaches,0,0,false,false,#EC4899,drink_images/playboy-sexy-peaches.jpg
+playboy-tropic-passion,Playboy Tropic Passion,Playboy,Tropic Passion,0,0,false,false,#EC4899,drink_images/playboy-tropic-passion.jpg
+powerking-passion,Powerking Passion,Powerking,Passion,0,0,true,false,#D4AF6A,drink_images/powerking-passion.jpg
+powerking-raspberry,Powerking Raspberry,Powerking,Raspberry,0,0,true,false,#D4AF6A,drink_images/powerking-raspberry.jpg
+powerking-strawberry,Powerking Strawberry,Powerking,Strawberry,0,0,true,false,#D4AF6A,drink_images/powerking-strawberry.jpg
+powerking-watermelon,Powerking Watermelon,Powerking,Watermelon,0,0,true,false,#D4AF6A,drink_images/powerking-watermelon.jpg
+prime-blue-raspberry,Prime Blue Raspberry,Prime,Blue Raspberry,0,0,true,false,#3B82F6,drink_images/prime-blue-raspberry.jpg
+prime-ice-pop,Prime Ice Pop,Prime,Ice Pop,0,0,true,false,#3B82F6,drink_images/prime-ice-pop.jpg
+prime-original,Prime Original,Prime,Original,0,0,true,false,#3B82F6,drink_images/prime-original.jpg
+prime-strawberry-watermelon,Prime Strawberry Watermelon,Prime,Strawberry Watermelon,0,0,true,false,#3B82F6,drink_images/prime-strawberry-watermelon.jpg
+probrands-crispy-pear,ProBrands Crispy Pear,ProBrands,Crispy Pear,0,0,true,false,#F97316,drink_images/probrands-crispy-pear.jpg
+probrands-raspberry,ProBrands Raspberry,ProBrands,Raspberry,0,0,true,false,#F97316,drink_images/probrands-raspberry.jpg
+puhdistamo-vadelma,Puhdistamo Vadelma,Puhdistamo,Vadelma,0,0,true,false,#E11D48,drink_images/puhdistamo-vadelma.jpg
+pwr-bru-diablo-cherry,PWR-BRU Diablo Cherry,PWR-BRU,Diablo Cherry,0,0,false,false,#FB923C,drink_images/pwr-bru-diablo-cherry.jpg
+pwr-bru-maverick,PWR-BRU Maverick,PWR-BRU,Maverick,0,0,false,false,#FB923C,drink_images/pwr-bru-maverick.jpg
+pwr-bru-original,PWR-BRU Original,PWR-BRU,Original,0,0,false,false,#FB923C,drink_images/pwr-bru-original.jpg
+pwr-bru-tropical,PWR-BRU Tropical,PWR-BRU,Tropical,0,0,false,false,#FB923C,drink_images/pwr-bru-tropical.jpg
+pxl-easy-mode,PXL Easy Mode,PXL,Easy Mode,0,0,true,false,#A855F7,drink_images/pxl-easy-mode.jpg
+pxl-high-score,PXL High Score,PXL,High Score,0,0,true,false,#A855F7,drink_images/pxl-high-score.jpg
+pxl-insert-coin,PXL Insert Coin,PXL,Insert Coin,0,0,true,false,#A855F7,drink_images/pxl-insert-coin.jpg
+pxl-rage-meter,PXL Rage Meter,PXL,Rage Meter,0,0,true,false,#A855F7,drink_images/pxl-rage-meter.jpg
+pxl-speed-run,PXL Speed Run,PXL,Speed Run,0,0,true,false,#A855F7,drink_images/pxl-speed-run.jpg
+r-go-ananas,R GO Ananas,R GO,Ananas,0,0,true,false,#0EA5E9,drink_images/r-go-ananas.jpg
+red-bull-aprikoosi-and-mansikka,Red Bull Aprikoosi & Mansikka,Red Bull,Aprikoosi & Mansikka,0,0,false,false,#1E3A8A,drink_images/red-bull-aprikoosi-and-mansikka.jpg
+red-bull-cherry-sakura,Red Bull Cherry Sakura,Red Bull,Cherry Sakura,0,0,true,false,#1E3A8A,drink_images/red-bull-cherry-sakura.jpg
+red-bull-curuba,Red Bull Curuba,Red Bull,Curuba,0,0,false,false,#1E3A8A,drink_images/red-bull-curuba.jpg
+red-bull-fuji-apple-and-ginger,Red Bull Fuji Apple & Ginger,Red Bull,Fuji Apple & Ginger,0,0,false,false,#1E3A8A,drink_images/red-bull-fuji-apple-and-ginger.jpg
+red-bull-glacier-raspberry,Red Bull Glacier Raspberry,Red Bull,Glacier Raspberry,0,0,false,false,#1E3A8A,drink_images/red-bull-glacier-raspberry.jpg
+red-bull-iced-gummy-bear-mehujaa,Red Bull Iced Gummy Bear (Mehujää),Red Bull,Iced Gummy Bear (Mehujää),0,0,false,false,#1E3A8A,drink_images/red-bull-iced-gummy-bear-mehujaa.jpg
+red-bull-metsamarja,Red Bull Metsämarja,Red Bull,Metsämarja,0,0,false,false,#1E3A8A,drink_images/red-bull-metsamarja.jpg
+red-bull-mustikka,Red Bull Mustikka,Red Bull,Mustikka,0,0,false,false,#1E3A8A,drink_images/red-bull-mustikka.jpg
+red-bull-original,Red Bull Original,Red Bull,Original,0,0,false,false,#1E3A8A,drink_images/red-bull-original.jpg
+red-bull-peach,Red Bull Peach,Red Bull,Peach,0,0,false,false,#1E3A8A,drink_images/red-bull-peach.jpg
+red-bull-pistachio-and-berries,Red Bull Pistachio & Berries,Red Bull,Pistachio & Berries,0,0,false,false,#1E3A8A,drink_images/red-bull-pistachio-and-berries.jpg
+red-bull-pomegranade,Red Bull Pomegranade,Red Bull,Pomegranade,0,0,false,false,#1E3A8A,drink_images/red-bull-pomegranade.jpg
+red-bull-sudachi-lime,Red Bull Sudachi Lime,Red Bull,Sudachi Lime,0,0,false,false,#1E3A8A,drink_images/red-bull-sudachi-lime.jpg
+red-bull-sugarfree,Red Bull Sugarfree,Red Bull,Sugarfree,0,0,true,false,#1E3A8A,drink_images/red-bull-sugarfree.jpg
+red-bull-vadelma,Red Bull Vadelma,Red Bull,Vadelma,0,0,true,false,#1E3A8A,drink_images/red-bull-vadelma.jpg
+red-bull-watermelon,Red Bull Watermelon,Red Bull,Watermelon,0,0,false,false,#1E3A8A,drink_images/red-bull-watermelon.jpg
+red-bull-white-peach,Red Bull White Peach,Red Bull,White Peach,0,0,false,false,#1E3A8A,drink_images/red-bull-white-peach.jpg
+red-bull-wildflower-and-pink-grapefruit,Red Bull Wildflower & Pink Grapefruit,Red Bull,Wildflower & Pink Grapefruit,0,0,true,false,#1E3A8A,drink_images/red-bull-wildflower-and-pink-grapefruit.jpg
+red-bull-zero,Red Bull Zero,Red Bull,Zero,0,0,true,false,#1E3A8A,drink_images/red-bull-zero.jpg
+red-devil,Red Devil,Red Devil,,0,0,false,false,#DC2626,drink_images/red-devil.jpg
+red-devil-citrus-fusion,Red Devil Citrus Fusion,Red Devil,Citrus Fusion,0,0,false,false,#DC2626,drink_images/red-devil-citrus-fusion.jpg
+red-devil-tropical-storm,Red Devil Tropical Storm,Red Devil,Tropical Storm,0,0,false,false,#DC2626,drink_images/red-devil-tropical-storm.jpg
+reign-peach,Reign Peach,Reign,Peach,0,0,true,false,#F97316,drink_images/reign-peach.jpg
+repp-rainbow,REPP Rainbow,REPP,Rainbow,0,0,true,false,#F97316,drink_images/repp-rainbow.jpg
+repp-white-peach,REPP White Peach,REPP,White Peach,0,0,true,false,#F97316,drink_images/repp-white-peach.jpg
+rockstar-blueberry-pomegranate,Rockstar Blueberry Pomegranate,Rockstar,Blueberry Pomegranate,0,0,false,false,#EAB308,drink_images/rockstar-blueberry-pomegranate.jpg
+rockstar-original,Rockstar Original,Rockstar,Original,0,0,false,false,#EAB308,drink_images/rockstar-original.jpg
+rockstar-strawberry-and-lime,Rockstar Strawberry&Lime,Rockstar,Strawberry&Lime,0,0,true,false,#EAB308,drink_images/rockstar-strawberry-and-lime.jpg
+rockstar-tropical-guava,Rockstar Tropical Guava,Rockstar,Tropical Guava,0,0,false,false,#EAB308,drink_images/rockstar-tropical-guava.jpg
+rockstar-watermelon-kiwi,Rockstar Watermelon Kiwi,Rockstar,Watermelon Kiwi,0,0,true,false,#EAB308,drink_images/rockstar-watermelon-kiwi.jpg
+russian-power-melonen,Russian Power Melonen,Russian Power,Melonen,0,0,false,false,#EAB308,drink_images/russian-power-melonen.jpg
+sav-d-metsamarja,SAV:D Metsämarja,SAV:D,Metsämarja,0,0,false,false,#10B981,drink_images/sav-d-metsamarja.jpg
+sav-d-omena,SAV:D Omena,SAV:D,Omena,0,0,false,false,#10B981,drink_images/sav-d-omena.jpg
+sav-d-paaryna,SAV:D Päärynä,SAV:D,Päärynä,0,0,false,false,#10B981,drink_images/sav-d-paaryna.jpg
+sav-d-summer-lemonade,SAV:D Summer Lemonade,SAV:D,Summer Lemonade,0,0,false,false,#10B981,drink_images/sav-d-summer-lemonade.jpg
+sav-d-vadelma,SAV:D Vadelma,SAV:D,Vadelma,0,0,false,false,#10B981,drink_images/sav-d-vadelma.jpg
+sneak-purple-storm,Sneak Purple Storm,Sneak,Purple Storm,0,0,true,false,#1E3A8A,drink_images/sneak-purple-storm.jpg
+sneak-raspberry-lemonade,Sneak Raspberry Lemonade,Sneak,Raspberry Lemonade,0,0,true,false,#1E3A8A,drink_images/sneak-raspberry-lemonade.jpg
+snowman-apple-dose,Snowman Apple Dose,Snowman,Apple Dose,0,0,true,false,#9CA3AF,drink_images/snowman-apple-dose.jpg
+snowman-bubble-gum,Snowman Bubble Gum,Snowman,Bubble Gum,0,0,true,false,#9CA3AF,drink_images/snowman-bubble-gum.jpg
+snowman-grape-boost,Snowman Grape Boost,Snowman,Grape Boost,0,0,true,false,#9CA3AF,drink_images/snowman-grape-boost.jpg
+sporty-feel-bcaa-blood-orange,Sporty Feel BCAA Blood Orange,Sporty Feel,BCAA Blood Orange,0,0,true,false,#84CC16,drink_images/sporty-feel-bcaa-blood-orange.jpg
+sporty-feel-bcaa-mandarin,Sporty Feel BCAA Mandarin,Sporty Feel,BCAA Mandarin,0,0,true,false,#84CC16,drink_images/sporty-feel-bcaa-mandarin.jpg
+sporty-feel-bcaa-pineapple,Sporty Feel BCAA Pineapple,Sporty Feel,BCAA Pineapple,0,0,true,false,#84CC16,drink_images/sporty-feel-bcaa-pineapple.jpg
+sporty-feel-bcaa-sour-apple,Sporty Feel BCAA Sour Apple,Sporty Feel,BCAA Sour Apple,0,0,true,false,#84CC16,drink_images/sporty-feel-bcaa-sour-apple.jpg
+sporty-feel-ginger,Sporty Feel Ginger,Sporty Feel,Ginger,0,0,true,false,#84CC16,drink_images/sporty-feel-ginger.jpg
+sporty-feel-sour-pear,Sporty Feel Sour Pear,Sporty Feel,Sour Pear,0,0,true,false,#84CC16,drink_images/sporty-feel-sour-pear.jpg
+sporty-feel-sour-raspberry,Sporty Feel Sour Raspberry,Sporty Feel,Sour Raspberry,0,0,true,false,#84CC16,drink_images/sporty-feel-sour-raspberry.jpg
+sporty-feel-tutti-frutti,Sporty Feel Tutti Frutti,Sporty Feel,Tutti Frutti,0,0,true,false,#84CC16,drink_images/sporty-feel-tutti-frutti.jpg
+squid-game-energy-drink-mango,Squid Game Energy Drink Mango,Squid Game,Energy Drink Mango,0,0,false,false,#9CA3AF,drink_images/squid-game-energy-drink-mango.jpg
+squid-game-energy-drink-watermelon,Squid Game Energy Drink Watermelon,Squid Game,Energy Drink Watermelon,0,0,false,false,#9CA3AF,drink_images/squid-game-energy-drink-watermelon.jpg
+teho-jaatava-kesa-24,Teho Jäätävä Kesä '24,Teho,Jäätävä Kesä '24,0,0,false,false,#F43F5E,drink_images/teho-jaatava-kesa-24.jpg
+teho-kesapommi,Teho Kesäpommi,Teho,Kesäpommi,0,0,false,false,#F43F5E,drink_images/teho-kesapommi.jpg
+teho-original,Teho Original,Teho,Original,0,0,false,false,#F43F5E,drink_images/teho-original.jpg
+teho-tactical,Teho Tactical,Teho,Tactical,0,0,true,false,#F43F5E,drink_images/teho-tactical.jpg
+the-good-guys-lemon-vice-and-ginger,The Good Guys Lemon Vice & Ginger,The Good Guys,Lemon Vice & Ginger,0,0,true,false,#6366F1,drink_images/the-good-guys-lemon-vice-and-ginger.jpg
+the-good-guys-pineapple-express,The Good Guys Pineapple Express,The Good Guys,Pineapple Express,0,0,true,false,#6366F1,drink_images/the-good-guys-pineapple-express.jpg
+thunder-strawberry-lime,Thunder Strawberry Lime,Thunder,Strawberry Lime,0,0,true,false,#7C3AED,drink_images/thunder-strawberry-lime.jpg
+tiger-bubble-gum,Tiger Bubble Gum,Tiger,Bubble Gum,0,0,false,false,#F97316,drink_images/tiger-bubble-gum.jpg
+tiger-newschool-classic,Tiger Newschool Classic,Tiger,Newschool Classic,0,0,false,false,#F97316,drink_images/tiger-newschool-classic.jpg
+toxic-waste-apple,Toxic Waste Apple,Toxic Waste,Apple,0,0,false,false,#60A5FA,drink_images/toxic-waste-apple.jpg
+toxic-waste-watermelon,Toxic Waste Watermelon,Toxic Waste,Watermelon,0,0,false,false,#60A5FA,drink_images/toxic-waste-watermelon.jpg
+w-original,W Original,W,Original,0,0,true,false,#EAB308,drink_images/w-original.jpg
+w-pear,W Pear,W,Pear,0,0,true,false,#EAB308,drink_images/w-pear.jpg
+w-strawberry-lime,W Strawberry-Lime,W,Strawberry-Lime,0,0,true,false,#EAB308,drink_images/w-strawberry-lime.jpg
+xl,XL,XL,,0,0,false,false,#84CC16,drink_images/xl.jpg

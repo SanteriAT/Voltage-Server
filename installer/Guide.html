@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage Server guide</title>
+<style>
+  :root { --bg:#fbf8f1; --card:#fff; --text:#1d1a14; --muted:#6b6455; --line:#e7dfcd; --gold:#8a6a1f; --code:#f3ecdc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111014; --card:#1a191e; --text:#ece6d8; --muted:#a39b89; --line:#2c2a31; --gold:#d4ae63; --code:#24222a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
+  .over { color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  h1 { font: 600 40px/1.15 Georgia, "Times New Roman", serif; margin: 6px 0 10px; }
+  h2 { font: 600 24px/1.25 Georgia, serif; margin: 40px 0 10px; }
+  p.lead { color:var(--muted); font-size:18px; margin-top:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 22px; margin:14px 0; }
+  ol, ul { padding-left: 22px; } li { margin: 6px 0; }
+  code, kbd { background:var(--code); border-radius:6px; padding:1px 6px; font: 14px Consolas, monospace; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+  .grid .card { margin:0; }
+  .grid h3 { margin:0 0 4px; font-size:16px; }
+  .grid p { margin:0; color:var(--muted); font-size:14px; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-weight:600; }
+  .flow span.box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 12px; }
+  .flow span.arrow { color:var(--gold); }
+  .note { border-left: 3px solid var(--gold); padding: 4px 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="over">The energy drink index</div>
+  <h1>Voltage Server guide</h1>
+  <p class="lead">How the server and the app fit together, how to let phones connect safely, and what to do when something doesn't work.</p>
+
+  <h2>The two parts</h2>
+  <div class="grid">
+    <div class="card"><h3>Voltage Server (this PC)</h3><p>Keeps the drinks, photos, ratings, accounts and friends. You add drinks, manage accounts and pair phones in its window.</p></div>
+    <div class="card"><h3>Voltage app (Android and iPhone)</h3><p>People sign in, rate drinks and compare rankings with friends. Everything is saved on the server.</p></div>
+  </div>
+  <p class="flow" style="margin-top:16px">
+    <span class="box">Phone</span><span class="arrow">→ internet →</span>
+    <span class="box">Router: port 5443</span><span class="arrow">→</span>
+    <span class="box">Windows Firewall</span><span class="arrow">→</span>
+    <span class="box">Voltage Server</span>
+  </p>
+  <p class="note">Voltage is always self-hosted. There's no Voltage cloud service: the app does nothing until it's paired with a Voltage Server that you (or a friend) run on a Windows PC or a Mac, and all the data stays on that computer.</p>
+
+  <h2>First-time setup</h2>
+  <div class="card">
+    <ol>
+      <li><b>Firewall.</b> Setup can add the rule for you. If you skipped it, open Voltage Server → <b>Connection</b> → <b>Allow through firewall…</b>. It allows inbound TCP on the server's port, for <code>VoltageServer.exe</code> only.</li>
+      <li><b>Router.</b> In your router's settings (often called <i>Port forwarding</i>, <i>Virtual server</i> or <i>NAT</i>), forward <b>TCP 5443</b> (or the port you chose) to this PC's local address. The Connection tab shows the address. Forward nothing else. Give this PC a fixed local address (a DHCP reservation) so the forward keeps working.</li>
+      <li><b>Public address.</b> Enter your static public IP on the Connection tab, so it's shown with every pairing code.</li>
+      <li><b>Pair your phone.</b> Phones → <b>Pair a phone</b>. In the app, open the sign-in screen → <b>Server → Change</b> → <b>Scan QR code</b> and point the camera at the PC's screen. You can also type the address and code, or paste the link from <b>Copy address and code</b>.</li>
+      <li><b>Sign in.</b> At the first sign-in the app asks for four security questions (and a new password if the current one is temporary).</li>
+    </ol>
+  </div>
+
+  <h2>How it's protected</h2>
+  <div class="card">
+    <ul>
+      <li><b>Encrypted.</b> All traffic uses HTTPS (TLS 1.2/1.3). The server's private key is stored encrypted, locked with your master password.</li>
+      <li><b>Only paired phones get in.</b> Each phone makes its own key in its secure hardware. The server turns away any connection without a paired key during the TLS handshake, before any request is read. Browsers and port scanners only see a closed connection.</li>
+      <li><b>Pairing is one-time.</b> A code works once and only for 10 minutes. While a code is active, unpaired devices can reach exactly one thing: the pairing request. Five wrong codes cancel the code.</li>
+      <li><b>No impostor servers.</b> The first half of the code is this server's fingerprint. The phone checks it before sending the secret half, and afterwards it only talks to this exact server.</li>
+      <li><b>Accounts.</b> Passwords and security answers are stored only as salted PBKDF2 hashes. After 5 wrong passwords an account pauses for 15 minutes; a phone that tries many accounts is paused too.</li>
+    </ul>
+    <p class="note">Pair only phones you trust. If one is lost, remove it on the Phones tab right away. It can't connect again without a new code.</p>
+  </div>
+
+  <h2>Everyday tasks</h2>
+  <div class="grid">
+    <div class="card"><h3>Add a drink</h3><p>Drinks → <b>Add drink</b>. Drop, paste or choose a photo in any format. It's cleaned up to a white background automatically. A new server has the drink list but no photos: see the <a href="DrinkPhotos.html">drink photo guide</a> for what works best.</p></div>
+    <div class="card"><h3>Reported reviews</h3><p>People can report a review from the app. The <b>Reports</b> tab lists them: delete the comment (the score stays), delete the whole rating, or keep the review.</p></div>
+    <div class="card"><h3>Delete an account</h3><p>People can delete their own account in the app (Profile → Delete account). You can too: Users → <b>Delete user…</b>. Either way their ratings, comments, friends, blocks and reports go with it.</p></div>
+    <div class="card"><h3>Pair a friend's phone</h3><p>Phones → <b>Pair a phone</b> → <b>Copy address and code</b>, and send it to them. It expires in 10 minutes.</p></div>
+    <div class="card"><h3>Someone forgot their password</h3><p>They can use <b>Forgot password?</b> in the app. If they forgot their answers too: Users → <b>Set temporary password…</b></p></div>
+    <div class="card"><h3>Back up</h3><p>Connection → <b>Back up now</b> saves an encrypted backup in <code>Documents\Voltage Server Backups</code>; <b>Restore a backup…</b> brings one back. Accounts and ratings are stored encrypted and locked with your master password.</p></div>
+    <div class="card"><h3>Move to another PC</h3><p><b>Back up now</b>, copy the backup to the new PC, install Voltage Server there and choose <b>Restore a backup from another PC…</b> with the master password. Then forward the router port to the new PC. Phones stay paired. The other computer can also be a Mac running Voltage Server for Mac.</p></div>
+  </div>
+
+  <h2>Troubleshooting</h2>
+  <div class="card">
+    <ul>
+      <li><b>“Can't reach the server.”</b> Is Voltage Server running? Is the port forwarded on the router to this PC's current local address? Is the firewall rule shown as ✓ on the Connection tab?</li>
+      <li><b>“The server isn't accepting new phones right now.”</b> The code expired or was used. Create a new one.</li>
+      <li><b>“The server didn't accept this phone.”</b> The phone was removed on the Phones tab, or the app was reinstalled. Pair it again.</li>
+      <li><b>“This isn't the server this phone was paired with.”</b> The server's key changed (for example, the data folder was deleted) or the address now points somewhere else. If you know why, pair the phone again.</li>
+      <li><b>At home on the same Wi-Fi.</b> Some routers can't loop back to their own public address. Phones paired with the QR code also know the PC's local address and switch to it by themselves (Android asks for the “Nearby devices” permission for it, iPhone for “Local network”). Phones paired by typing only know the address that was typed: pair them again with the QR code.</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

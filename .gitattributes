@@ -1,0 +1,2 @@
+# Shell scripts run on the Mac: keep Unix line endings
+*.sh text eol=lf
