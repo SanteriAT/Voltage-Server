@@ -14,6 +14,17 @@ releases\
 Make one with `& .\release.ps1 -Version x.y.z -Target All|Windows|Mac -Notes "..."`. The version
 you're running is shown in Voltage Server next to its name in the window.
 
+## Publishing a release on GitHub
+
+*Check for updates* (from 1.15.0) finds new versions through GitHub, so publish each one like this:
+
+1. On GitHub: Releases → **Draft a new release**. Tag: `v<version>` (e.g. `v1.15.0`), on `main`.
+2. Attach the files with the names `release.ps1` gave them; the servers look for exactly these:
+   `VoltageServer-Setup-<version>.exe`, `VoltageServer-mac-arm64-<version>.zip` and
+   `VoltageServer-mac-x64-<version>.zip`. Attach `SHA256SUMS.txt` too.
+3. Paste that version's `CHANGELOG.md` entry as the description (the update dialog shows it).
+4. **Publish release**. Leave "pre-release" unticked; pre-releases and drafts aren't offered as updates.
+
 Older builds (before 1.14.5) contained the build computer's folder path and are kept outside this
 project.
 

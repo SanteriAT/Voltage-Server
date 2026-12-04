@@ -43,6 +43,10 @@ internal sealed class MainWindow : Window
     private readonly CheckBox _autostartBox = new() { Content = $"Start Voltage Server when I log in to this {App.Machine}", IsEnabled = Autostart.IsSupported };
     private readonly CheckBox _startMinimizedBox = new() { Content = OperatingSystem.IsMacOS() ? "Start hidden in the menu bar" : "Start minimized to the tray" };
     private readonly TextBlock _startingHint = Ui.Muted("", 12);
+    private readonly TextBlock _updateText = Ui.Muted("Looks for a newer Voltage Server on GitHub, only when you click. It's saved to Downloads, ready to replace this one; your data and paired phones stay.");
+    private readonly ProgressBar _updateProgress = new() { Width = 160, Height = 6, Minimum = 0, Maximum = 1, VerticalAlignment = VerticalAlignment.Center, IsVisible = false };
+    private Button _updateButton = null!;
+    private UpdateInfo? _update;
     private bool _loaded;
 
     public MainWindow()
@@ -342,7 +346,11 @@ internal sealed class MainWindow : Window
             Ui.Overline("Starting", 22),
             _autostartBox,
             _startMinimizedBox.Margin(0, 6, 0, 0),
-            _startingHint.Margin(28, 2, 0, 0));
+            _startingHint.Margin(28, 2, 0, 0),
+
+            Ui.Overline("Updates", 22),
+            _updateText,
+            Ui.Row(_updateButton = Ui.Button("Check for updates", CheckForUpdates), _updateProgress).Margin(0, 8, 0, 0));
         var scroll = new ScrollViewer { Content = left, Width = 460, Margin = new Thickness(0, 0, 24, 0), Padding = new Thickness(0, 0, 14, 0) };
         var log = new ListBox { ItemsSource = _log, FontFamily = Ui.Mono, FontSize = 12 };
         var logPanel = new DockPanel();
@@ -573,6 +581,81 @@ internal sealed class MainWindow : Window
     }
 
     // ---- backups and master password ---------------------------------------------------------
+
+    /// <summary>Checks GitHub; a found update is kept, so the next click offers it again without asking GitHub.</summary>
+    private async Task CheckForUpdates()
+    {
+        const string title = "Check for updates";
+        try
+        {
+            if (_update == null)
+            {
+                _updateText.Text = "Checking GitHub…";
+                _update = await Updates.CheckAsync(App.Version);
+                if (_update == null)
+                {
+                    _updateText.Text = $"You have the newest version ({App.Version}). Checked {DateTime.Now:t}.";
+                    return;
+                }
+            }
+            var u = _update;
+            _updateText.Text = $"Voltage Server {u.Version} is available (you have {App.Version}).";
+            _updateButton.Content = $"Download {u.Version}…";
+            var notes = string.IsNullOrWhiteSpace(u.Notes) ? "" : "\n\nWhat's new:\n" + (u.Notes.Length > 700 ? u.Notes[..700].TrimEnd() + "…" : u.Notes);
+            if (!await Dialogs.Confirm(this, title,
+                    $"Voltage Server {u.Version} is available. You have {App.Version}.{notes}\n\n" +
+                    $"Download it ({u.Size / 1048576.0:0.#} MB) to your Downloads folder?", "Download", "Not now"))
+                return;
+
+            _updateProgress.Value = 0;
+            _updateProgress.IsVisible = true;
+            var progress = new Progress<double>(p =>
+            {
+                _updateProgress.Value = p;
+                _updateText.Text = $"Downloading {u.Version}… {p:P0}";
+            });
+            var downloads = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+            var zip = await Updates.DownloadAsync(u, App.Version, downloads, progress);
+            _updateText.Text = $"Downloaded {u.FileName} to Downloads (checksum verified).";
+            RevealFile(zip);
+            await Dialogs.Message(this, title,
+                $"{u.FileName} is in your Downloads folder, and its checksum matches the release.\n\n" +
+                "To install it:\n" +
+                "1. Quit Voltage Server (menu bar bolt → Quit Voltage Server).\n" +
+                "2. Double-click the zip, then drag Voltage Server to Applications and choose Replace.\n" +
+                "3. In Terminal, sign it once (it isn't notarised):\n" +
+                "   cd /Applications && xattr -cr \"Voltage Server.app\" && codesign --force --deep --sign - \"Voltage Server.app\"\n" +
+                "4. Open Voltage Server again. Your data and paired phones stay, and a backup is made first.");
+        }
+        catch (UpdateException ex)
+        {
+            _updateText.Text = ex.Message;
+            if (ex.PageUrl != null && await Dialogs.Confirm(this, title, ex.Message + "\n\nOpen the release page on GitHub?", "Open", "Close"))
+                OpenUrl(ex.PageUrl);
+        }
+        finally
+        {
+            _updateProgress.IsVisible = false;
+        }
+    }
+
+    private static void RevealFile(string path)
+    {
+        var mac = OperatingSystem.IsMacOS();
+        var psi = new System.Diagnostics.ProcessStartInfo(mac ? "open" : "explorer.exe") { UseShellExecute = false };
+        if (mac) { psi.ArgumentList.Add("-R"); psi.ArgumentList.Add(path); }
+        else psi.ArgumentList.Add("/select," + path);
+        try { System.Diagnostics.Process.Start(psi); } catch { }
+    }
+
+    private static void OpenUrl(string url)
+    {
+        var psi = OperatingSystem.IsMacOS()
+            ? new System.Diagnostics.ProcessStartInfo("open") { UseShellExecute = false }
+            : new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true };
+        if (OperatingSystem.IsMacOS()) psi.ArgumentList.Add(url);
+        try { System.Diagnostics.Process.Start(psi); } catch { }
+    }
 
     private async Task BackupNow()
     {

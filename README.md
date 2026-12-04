@@ -55,7 +55,14 @@ all of this step by step, and `DrinkPhotos.html`, the guide to adding drink phot
 - **Phones tab:** paired phones. **Pair a phone** shows the address, a one-time code and a QR code;
   **Remove phone…** locks a phone out immediately.
 - **Connection tab:** public address, port, firewall status, start at sign-in and start minimized,
-  the server certificate's fingerprint, backups and a request log.
+  the server certificate's fingerprint, backups, **Check for updates** and a request log.
+
+**Updates:** *Check for updates* asks this repository's latest GitHub release whether there's a newer
+version. It only checks when you click, and sends nothing but the request itself (user agent
+`VoltageServer/<version>`). The download is used only if its SHA-256 matches the checksum GitHub
+lists for the file. On Windows, Setup then installs it silently: it stops the server, installs, and
+starts it again (Windows asks for admin permission). On a Mac, the zip goes to Downloads and the app
+shows the steps to replace the old one.
 
 Usernames are 3–20 letters, numbers or _, unique ignoring case. Accounts can set security questions
 for password recovery. People can block each other and report reviews from the app, and delete

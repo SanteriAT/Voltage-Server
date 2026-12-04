@@ -346,6 +346,74 @@ public partial class MainWindow : Window
         }
     }
 
+    // Found by the last check; the next click offers it again without asking GitHub.
+    private UpdateInfo? _update;
+
+    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+    {
+        const string title = "Check for updates";
+        UpdateButton.IsEnabled = false;
+        try
+        {
+            if (_update == null)
+            {
+                UpdateText.Text = "Checking GitHub…";
+                _update = await Updates.CheckAsync(App.Version);
+                if (_update == null)
+                {
+                    UpdateText.Text = $"You have the newest version ({App.Version}). Checked {DateTime.Now:t}.";
+                    return;
+                }
+            }
+            var u = _update;
+            UpdateText.Text = $"Voltage Server {u.Version} is available (you have {App.Version}).";
+            UpdateButton.Content = $"Install {u.Version}…";
+            var notes = string.IsNullOrWhiteSpace(u.Notes) ? "" : "\n\nWhat's new:\n" + Shorten(u.Notes, 700);
+            var msg = $"Voltage Server {u.Version} is available. You have {App.Version}.{notes}\n\n" +
+                      $"Download it ({u.Size / 1048576.0:0.#} MB) and install it now? Windows asks for admin permission. " +
+                      "Setup stops the server for a moment and starts it again when it's done; phones can't connect in between. " +
+                      "Your data and paired phones stay, and a backup is made first.";
+            if (MessageBox.Show(this, msg, title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes) != MessageBoxResult.Yes)
+                return;
+
+            UpdateProgress.Value = 0;
+            UpdateProgress.Visibility = Visibility.Visible;
+            var progress = new Progress<double>(p =>
+            {
+                UpdateProgress.Value = p;
+                UpdateText.Text = $"Downloading {u.Version}… {p:P0}";
+            });
+            var folder = Path.Combine(Path.GetTempPath(), "Voltage Server update");
+            var setup = await Updates.DownloadAsync(u, App.Version, folder, progress);
+            UpdateText.Text = $"Installing {u.Version}… Voltage Server closes and starts again by itself.";
+            // Silent Setup asks this server to quit (the quit event), installs, then starts it again.
+            Process.Start(new ProcessStartInfo(setup, "/SILENT /SUPPRESSMSGBOXES /NORESTART") { UseShellExecute = true });
+        }
+        catch (UpdateException ex)
+        {
+            UpdateText.Text = ex.Message;
+            if (ex.PageUrl != null &&
+                MessageBox.Show(this, ex.Message + "\n\nOpen the release page on GitHub?", title, MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                Process.Start(new ProcessStartInfo(ex.PageUrl) { UseShellExecute = true });
+        }
+        catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) // the admin permission prompt was declined
+        {
+            UpdateText.Text = "Not installed: Setup needs admin permission. Click Install again when you're ready.";
+        }
+        catch (Exception ex)
+        {
+            UpdateText.Text = "The update didn't work: " + ex.Message;
+        }
+        finally
+        {
+            UpdateButton.IsEnabled = true;
+            UpdateProgress.Visibility = Visibility.Collapsed;
+        }
+    }
+
+    private static string Shorten(string text, int max) =>
+        text.Length <= max ? text : text[..max].TrimEnd() + "…";
+
     private void BackupNow_Click(object sender, RoutedEventArgs e)
     {
         try

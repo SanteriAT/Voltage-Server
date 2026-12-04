@@ -12,7 +12,7 @@
     <RootNamespace>VoltageServer</RootNamespace>
     <Product>Voltage Server</Product>
     <!-- Bumped by release.ps1 for every release; see CHANGELOG.md. -->
-    <Version>1.14.5</Version>
+    <Version>1.15.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- Same design as the Android launcher icon; regenerate with server\tools\make-icon.ps1. -->
     <ApplicationIcon>Assets\VoltageServer.ico</ApplicationIcon>

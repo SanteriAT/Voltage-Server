@@ -249,6 +249,14 @@
                         <CheckBox x:Name="AutostartBox" Content="Start Voltage Server when I sign in to Windows" Checked="Autostart_Changed" Unchecked="Autostart_Changed" />
                         <CheckBox x:Name="StartMinimizedBox" Content="Start minimized to the tray" Checked="StartMinimized_Changed" Unchecked="StartMinimized_Changed" Margin="0,6,0,0" />
                         <TextBlock x:Name="StartingHint" Style="{StaticResource Muted}" Margin="22,2,0,0" FontSize="12" TextWrapping="Wrap" />
+
+                        <TextBlock Text="UPDATES" Style="{StaticResource Overline}" Margin="0,22,0,4" />
+                        <TextBlock x:Name="UpdateText" Style="{StaticResource Muted}" TextWrapping="Wrap"
+                                   Text="Looks for a newer Voltage Server on GitHub, only when you click. Setup installs it over this one; your data and paired phones stay." />
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button x:Name="UpdateButton" Content="Check for updates" Click="CheckUpdates_Click" Padding="14,6" />
+                            <ProgressBar x:Name="UpdateProgress" Width="160" Height="6" Maximum="1" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                        </StackPanel>
                     </StackPanel>
                     </ScrollViewer>
                     <DockPanel Grid.Column="1">

@@ -1,3 +1,6 @@
 f30534379ba9e5c2d8bfec179088413c67ec427b96e47cf8977c02d3a0603ef8  windows/VoltageServer-Setup-1.14.5.exe
 10218262760917502748b904d02faf9e45e45f3adba94b3e6a1e56b5cf567832  mac/VoltageServer-mac-arm64-1.14.5.zip
 7e2edbc198e737bedc2c12f010da32ae5f6d3dc8a8b259691a7c0efa2be137ee  mac/VoltageServer-mac-x64-1.14.5.zip
+4184a6de0e7639aaa456572bc545e9fe4d6159b618e6f22120ecedfe943cb2ce  windows/VoltageServer-Setup-1.15.0.exe
+e92448070fb3c806d807edc33d2db534718bdddf2e4f505a7b3c55935230aff7  mac/VoltageServer-mac-arm64-1.15.0.zip
+0d64d9bdf643cc627963aebfc6dfd2ee7ae39761e52d07a0ff0ff1b70aca1b0c  mac/VoltageServer-mac-x64-1.15.0.zip

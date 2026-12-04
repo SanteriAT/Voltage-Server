@@ -11,6 +11,9 @@ app works with any server that speaks the same protocol (currently version 3).
 Version numbers: **x.y.z**. Bump **z** for fixes, **y** for new features, **x** for big changes
 that need everyone to update (for example a new server protocol).
 
+## 1.15.0 — 2026-12-04 (Voltage Server for Windows and Mac)
+- Check for updates (Connection tab): finds a newer version on the project's GitHub releases, checks the download's SHA-256 and, on Windows, installs it silently and restarts the server. On a Mac it saves the zip to Downloads with the steps to replace the app. It only checks when you click.
+
 ## 1.14.5 — 2026-12-03 (Voltage Server for Windows + Voltage Server for Mac + iOS app)
 - Release builds no longer contain the build computer's folder path (user name) in the server's program files
 
