@@ -164,7 +164,7 @@
             </TabItem>
 
             <!-- Phones -->
-            <TabItem Header="Phones">
+            <TabItem Header="Phones" x:Name="PhonesTab">
                 <Grid Margin="0,12,0,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -208,7 +208,7 @@
                             <Button Content="Save" Click="SavePublicAddress_Click" Margin="8,0,0,0" Padding="14,6" />
                         </StackPanel>
 
-                        <TextBlock Text="PORT (HTTPS, TCP)" Style="{StaticResource Overline}" Margin="0,22,0,4" />
+                        <TextBlock Text="PORT (TCP)" Style="{StaticResource Overline}" Margin="0,22,0,4" />
                         <StackPanel Orientation="Horizontal">
                             <TextBox x:Name="PortBox" Width="110" />
                             <Button Content="Restart server" Click="Restart_Click" Margin="8,0,0,0" Padding="14,6" />
@@ -222,7 +222,7 @@
                         <TextBlock x:Name="FirewallText" TextWrapping="Wrap" />
                         <Button x:Name="FirewallButton" Content="Allow through firewall…" Click="Firewall_Click" HorizontalAlignment="Left" Margin="0,8,0,0" Padding="14,6" />
                         <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0"
-                                   Text="Adds one rule: inbound TCP on the port above, for VoltageServer.exe only. It also removes the broad any-port rules Windows creates itself. Windows asks for admin permission." />
+                                   Text="Opens only the TCP port above, for VoltageServer.exe only. It also removes the broad any-port rules Windows creates itself. Windows asks for admin permission." />
 
                         <TextBlock Text="SERVER CERTIFICATE" Style="{StaticResource Overline}" Margin="0,22,0,4" />
                         <TextBlock Style="{StaticResource Muted}"

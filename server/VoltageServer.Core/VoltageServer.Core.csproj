@@ -18,8 +18,10 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <!-- Pairing QR codes (MIT). -->
     <PackageReference Include="QRCoder" Version="1.8.1" />
+    <!-- DTLS for phones that connect over UDP (MIT); .NET has TLS only. -->
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
     <!-- Windows DPAPI, used only on Windows (older data, "Remember on this PC"). -->
-    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

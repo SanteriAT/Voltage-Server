@@ -1,11 +1,15 @@
 ; Voltage Server installer (Inno Setup 6).
 ; Build:  "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" installer\VoltageServer.iss
-; Needs:  dotnet publish server\VoltageServer -c Release -r win-x64 --self-contained true -o server\publish
+; Needs:  VoltageServer.exe published as one file. Build-Installer.ps1 packs the finished EXE;
+;         release.ps1 builds the EXE first. /DServerExe=<path> picks another EXE.
 
 #define AppName "Voltage Server"
 ; release.ps1 passes the version (/DAppVersion=1.2.0); otherwise it's read from the built exe.
+#ifndef ServerExe
+  #define ServerExe "..\server\publish\VoltageServer.exe"
+#endif
 #ifndef AppVersion
-  #define AppVersion GetStringFileInfo("..\server\publish\VoltageServer.exe", "ProductVersion")
+  #define AppVersion GetStringFileInfo(ServerExe, "ProductVersion")
 #endif
 #define AppExe "VoltageServer.exe"
 #define FirewallRule "Voltage Server"
@@ -40,8 +44,41 @@ RestartApplications=no
 ; The data folder is the user's Documents\Voltage Server (settings.json is written there).
 UsedUserAreasWarning=no
 
+; Up to 1.15.0 the program was VoltageServer.exe and about 600 files next to it; now it's one EXE.
+; Updating deletes those files (only when the older version is really there, see OldVersionFound).
+; Nothing here touches the data in Documents\Voltage Server.
+[InstallDelete]
+#define OldList FileOpen(AddBackslash(SourcePath) + "OldFiles.txt")
+#define OldFile ""
+#sub DeleteOldFile
+  #expr OldFile = Trim(FileRead(OldList))
+  #if Len(OldFile) > 0 && Copy(OldFile, 1, 1) != ";"
+Type: files; Name: "{app}\{#OldFile}"; Check: OldVersionFound
+  #endif
+#endsub
+#for {0; !FileEof(OldList); 0} DeleteOldFile
+#expr FileClose(OldList)
+Type: dirifempty; Name: "{app}\cs"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\de"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\es"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\fr"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\it"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\ja"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\ko"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\pl"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\pt-BR"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\ru"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\seed"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\tr"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\zh-Hans"; Check: OldVersionFound
+Type: dirifempty; Name: "{app}\zh-Hant"; Check: OldVersionFound
+
 [Files]
-Source: "..\server\publish\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
+Source: "{#ServerExe}"; DestDir: "{app}"; DestName: "{#AppExe}"; Flags: ignoreversion
+Source: "DrinkPhotos.html"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\KAYTTOOHJE.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "Guide.html"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
@@ -77,6 +114,7 @@ var
   NextPage: TOutputMsgMemoWizardPage;
   FirewallResult: String;
   StoppedServer: Boolean;
+  OldFilesThere: Boolean;
 
 const
   { The running server's single-copy names: from 1.14.3, and before. }
@@ -139,9 +177,17 @@ begin
   Result := WaitUntilStopped(10);
 end;
 
+{ True when this updates a version whose program was many files (1.15.0 and earlier). Looked up once,
+  before anything is deleted: the file it looks for is itself one of the old files. }
+function OldVersionFound: Boolean;
+begin
+  Result := OldFilesThere;
+end;
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   Result := '';
+  OldFilesThere := FileExists(ExpandConstant('{app}\VoltageServer.deps.json'));
   if not ServerRunning then Exit;
   if not WizardSilent then
     if MsgBox('Voltage Server is running on this PC.' + #13#10#13#10 +
@@ -233,10 +279,10 @@ procedure InitializeWizard;
 begin
   NetPage := CreateInputQueryPage(wpInfoBefore,
     'Network', 'How phones reach this PC',
-    'Phones connect to Voltage Server over HTTPS on one TCP port. On your router you forward that ' +
-    'port to this PC. Enter your static public IP (or a host name) so the server can show it with ' +
+    'Phones connect to Voltage Server on one port. On your router you forward that ' +
+    'port (TCP) to this PC. Enter your static public IP (or a host name) so the server can show it with ' +
     'pairing codes. You can change both later on the Connection tab.');
-  NetPage.Add('HTTPS port (TCP, 1024–65535):', False);
+  NetPage.Add('Port (1024–65535):', False);
   NetPage.Add('Public address, e.g. 203.0.113.5 (optional):', False);
   NetPage.Values[0] := ReadSetting('port', '5443');
   if NetPage.Values[0] = '5080' then NetPage.Values[0] := '5443';
@@ -248,7 +294,7 @@ begin
     'exactly one opening. Nothing else on this PC is opened, and the server itself still refuses ' +
     'any phone that hasn''t been paired.',
     False, False);
-  FwPage.Add('Allow Voltage Server through Windows Firewall (inbound TCP on the port above, for VoltageServer.exe only)');
+  FwPage.Add('Allow Voltage Server through Windows Firewall (only the TCP port above, for VoltageServer.exe only)');
   FwPage.Add('Remove the broad "voltageserver.exe" rules Windows may have created by itself (all ports, TCP and UDP)');
   FwPage.Values[0] := True;
   FwPage.Values[1] := True;
@@ -292,7 +338,7 @@ begin
     RunNetsh('advfirewall firewall delete rule name="{#FirewallRule}"');
     if RunNetsh('advfirewall firewall add rule name="{#FirewallRule}" dir=in action=allow program="' + Exe +
                 '" protocol=TCP localport=' + IntToStr(PortValue) + ' profile=private,public enable=yes') then
-      FirewallResult := 'Windows Firewall: ✓ inbound TCP ' + IntToStr(PortValue) + ' allowed for VoltageServer.exe only.'
+      FirewallResult := 'Windows Firewall: ✓ inbound TCP port ' + IntToStr(PortValue) + ' allowed for VoltageServer.exe only.'
     else
       FirewallResult := 'Windows Firewall: the rule couldn''t be added. Use "Allow through firewall…" on the Connection tab.';
   end;

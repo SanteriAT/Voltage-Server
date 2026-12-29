@@ -3,6 +3,7 @@ bin/
 obj/
 .vs/
 *.user
+out/
 server/publish/
 server-mac/dist/
 installer/Output/

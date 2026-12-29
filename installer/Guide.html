@@ -51,10 +51,10 @@
   <h2>First-time setup</h2>
   <div class="card">
     <ol>
-      <li><b>Firewall.</b> Setup can add the rule for you. If you skipped it, open Voltage Server → <b>Connection</b> → <b>Allow through firewall…</b>. It allows inbound TCP on the server's port, for <code>VoltageServer.exe</code> only.</li>
-      <li><b>Router.</b> In your router's settings (often called <i>Port forwarding</i>, <i>Virtual server</i> or <i>NAT</i>), forward <b>TCP 5443</b> (or the port you chose) to this PC's local address. The Connection tab shows the address. Forward nothing else. Give this PC a fixed local address (a DHCP reservation) so the forward keeps working.</li>
+      <li><b>Firewall.</b> Setup can add the rule for you. If you skipped it, open Voltage Server → <b>Connection</b> → <b>Allow through firewall…</b>. It opens only the server's TCP port, for <code>VoltageServer.exe</code> only.</li>
+      <li><b>Router.</b> In your router's settings (often called <i>Port forwarding</i>, <i>Virtual server</i> or <i>NAT</i>), forward <b>TCP</b> port <b>5443</b> (or the one you chose) to this PC's local address. The Connection tab shows the address. Forward nothing else. Give this PC a fixed local address (a DHCP reservation) so the forward keeps working.</li>
       <li><b>Public address.</b> Enter your static public IP on the Connection tab, so it's shown with every pairing code.</li>
-      <li><b>Pair your phone.</b> Phones → <b>Pair a phone</b>. In the app, open the sign-in screen → <b>Server → Change</b> → <b>Scan QR code</b> and point the camera at the PC's screen. You can also type the address and code, or paste the link from <b>Copy address and code</b>.</li>
+      <li><b>Pair your phone.</b> Phones → <b>Pair a phone</b>. In the app, tap <b>Pair with your server</b> → <b>Scan QR code</b> and point the camera at the PC's screen. You can also type the address and code, or paste the link from <b>Copy address and code</b>.</li>
       <li><b>Sign in.</b> At the first sign-in the app asks for four security questions (and a new password if the current one is temporary).</li>
     </ol>
   </div>
@@ -62,8 +62,8 @@
   <h2>How it's protected</h2>
   <div class="card">
     <ul>
-      <li><b>Encrypted.</b> All traffic uses HTTPS (TLS 1.2/1.3). The server's private key is stored encrypted, locked with your master password.</li>
-      <li><b>Only paired phones get in.</b> Each phone makes its own key in its secure hardware. The server turns away any connection without a paired key during the TLS handshake, before any request is read. Browsers and port scanners only see a closed connection.</li>
+      <li><b>Encrypted.</b> All traffic is encrypted with TLS or DTLS. The server's private key is stored encrypted, locked with your master password.</li>
+      <li><b>Only paired phones get in.</b> Each phone makes its own key in its secure hardware. The server turns away any connection without a paired key during the TLS handshake, before any request is read. Port scanners get no further than that.</li>
       <li><b>Pairing is one-time.</b> A code works once and only for 10 minutes. While a code is active, unpaired devices can reach exactly one thing: the pairing request. Five wrong codes cancel the code.</li>
       <li><b>No impostor servers.</b> The first half of the code is this server's fingerprint. The phone checks it before sending the secret half, and afterwards it only talks to this exact server.</li>
       <li><b>Accounts.</b> Passwords and security answers are stored only as salted PBKDF2 hashes. After 5 wrong passwords an account pauses for 15 minutes; a phone that tries many accounts is paused too.</li>
@@ -85,11 +85,11 @@
   <h2>Troubleshooting</h2>
   <div class="card">
     <ul>
-      <li><b>“Can't reach the server.”</b> Is Voltage Server running? Is the port forwarded on the router to this PC's current local address? Is the firewall rule shown as ✓ on the Connection tab?</li>
+      <li><b>“Can't reach the server.”</b> Is Voltage Server running? Is the port forwarded on the router (TCP) to this PC's current local address? Is the firewall rule shown as ✓ on the Connection tab?</li>
       <li><b>“The server isn't accepting new phones right now.”</b> The code expired or was used. Create a new one.</li>
       <li><b>“The server didn't accept this phone.”</b> The phone was removed on the Phones tab, or the app was reinstalled. Pair it again.</li>
       <li><b>“This isn't the server this phone was paired with.”</b> The server's key changed (for example, the data folder was deleted) or the address now points somewhere else. If you know why, pair the phone again.</li>
-      <li><b>At home on the same Wi-Fi.</b> Some routers can't loop back to their own public address. Phones paired with the QR code also know the PC's local address and switch to it by themselves (Android asks for the “Nearby devices” permission for it, iPhone for “Local network”). Phones paired by typing only know the address that was typed: pair them again with the QR code.</li>
+      <li><b>At home on the same Wi-Fi.</b> Phones always use the public address; the pairing code doesn't reveal your home network's addresses. If it works elsewhere but not at home, turn on <i>NAT loopback</i> (also called <i>hairpin NAT</i>) in your router.</li>
     </ul>
   </div>
 </main>

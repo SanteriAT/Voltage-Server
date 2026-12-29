@@ -21,9 +21,13 @@ public partial class MainWindow : Window
     private readonly ICollectionView _view;
     private readonly DispatcherTimer _refreshTimer;
 
-    public MainWindow()
+    public MainWindow() : this(false) { }
+
+    // layoutOnly: just the window for --self-test, without the server and its data.
+    internal MainWindow(bool layoutOnly)
     {
         InitializeComponent();
+        if (layoutOnly) return;
         _view = CollectionViewSource.GetDefaultView(_rows);
         _view.SortDescriptions.Add(new SortDescription(nameof(DrinkRow.Name), ListSortDirection.Ascending));
         _view.Filter = o => Matches((DrinkRow)o, SearchBox.Text);
@@ -60,7 +64,7 @@ public partial class MainWindow : Window
         try
         {
             await App.Server.StartAsync(port);
-            SetStatus(Brushes.LimeGreen, $"Running · HTTPS port {port} · {App.Devices.All().Count} paired phones");
+            ShowRunning();
         }
         catch (Exception e)
         {
@@ -77,12 +81,15 @@ public partial class MainWindow : Window
 
     public static IEnumerable<string> LanAddresses() => LocalAddresses();
 
+    private void ShowRunning() =>
+        SetStatus(Brushes.LimeGreen, $"Running · port {App.Server.Port} · {App.Devices.All().Count} paired phones");
+
     private void RefreshFirewall()
     {
         var port = App.Server.Port > 0 ? App.Server.Port : App.Settings.Port;
         (FirewallText.Text, FirewallButton.Content) = Security.Firewall.Check(port) switch
         {
-            Security.Firewall.State.Allowed => ($"✓ Allowed: inbound TCP {port} for Voltage Server.", "Recreate firewall rule…"),
+            Security.Firewall.State.Allowed => ($"✓ Allowed: inbound TCP port {port} for Voltage Server.", "Recreate firewall rule…"),
             Security.Firewall.State.WrongPort => ($"The firewall rule is for a different port. Phones can't reach port {port}.", "Fix firewall rule…"),
             Security.Firewall.State.Missing => ($"No rule yet. Phones on other devices can't reach port {port}.", "Allow through firewall…"),
             _ => ("Couldn't read the firewall settings.", "Allow through firewall…"),
@@ -116,7 +123,7 @@ public partial class MainWindow : Window
             ? DateTimeOffset.FromUnixTimeMilliseconds(ms).LocalDateTime.ToString("d MMM yyyy HH:mm", CultureInfo.CurrentCulture) : "";
         PhoneList.ItemsSource = App.Devices.All().Select(d => new { d.Id, d.Name, Paired = When(d.PairedAt), LastSeen = When(d.LastSeen) }).ToList();
         if (App.Server?.Running == true)
-            SetStatus(Brushes.LimeGreen, $"Running · HTTPS port {App.Server.Port} · {App.Devices.All().Count} paired phones");
+            ShowRunning();
     }
 
     private void PairPhone_Click(object sender, RoutedEventArgs e) => OpenPairing();
@@ -154,7 +161,7 @@ public partial class MainWindow : Window
     public void OpenPairing()
     {
         if (OwnedWindows.OfType<PairWindow>().FirstOrDefault() is { } open) { open.Activate(); return; }
-        Tabs.SelectedIndex = 2; // Phones
+        Tabs.SelectedItem = PhonesTab;
         new PairWindow { Owner = this }.ShowDialog();
     }
 

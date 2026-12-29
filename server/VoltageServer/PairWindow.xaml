@@ -8,7 +8,7 @@
         <TextBlock Text="PAIR A PHONE" Style="{StaticResource Overline}" />
         <TextBlock Text="Scan the code with the Voltage app" FontSize="22" FontWeight="SemiBold" />
         <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0"
-                   Text="On the phone: sign-in screen → Server → Change → Scan QR code. Or type the address and code instead. The code works once, only for the next 10 minutes, and lets the phone check that it's really talking to this server." />
+                   Text="On the phone: Pair with your server → Scan QR code. Or type the address and code instead. The code works once, only for the next 10 minutes, and lets the phone check that it's really talking to this server." />
 
         <Grid Margin="0,18,0,0">
             <Grid.ColumnDefinitions>

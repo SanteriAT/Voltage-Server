@@ -20,7 +20,7 @@ public sealed class Pairing(ServerIdentity identity, DeviceRegistry devices)
     public static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(10);
     private const int MaxWrongAttempts = 5;
 
-    private sealed record ActiveCode(string Secret, DateTime ExpiresUtc);
+    private sealed record ActiveCode(string Secret, DateTime ExpiresUtc, Task<PairingKey> Key);
 
     private readonly Lock _lock = new();
     private readonly List<ActiveCode> _codes = [];
@@ -43,11 +43,21 @@ public sealed class Pairing(ServerIdentity identity, DeviceRegistry devices)
         lock (_lock)
         {
             Prune();
-            _codes.Add(new ActiveCode(secret, expires));
+            _codes.Add(new ActiveCode(secret, expires, Task.Run(() => new PairingKey(identity.PairingPrefix + secret))));
             _wrongAttempts = 0;
         }
         var full = identity.PairingPrefix + secret;
         return (string.Join('-', full.Chunk(4).Select(c => new string(c))), expires);
+    }
+
+    /// <summary>The connection key of an active code, by the name it gives the connection.</summary>
+    internal PairingKey? FindKey(string name)
+    {
+        lock (_lock)
+        {
+            Prune();
+            return _codes.FirstOrDefault(c => c.Key.IsCompletedSuccessfully && c.Key.Result.Name == name)?.Key.Result;
+        }
     }
 
     /// <summary>Cancels every unused code (closes the pairing window).</summary>

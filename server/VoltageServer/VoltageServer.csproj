@@ -11,11 +11,22 @@
     <AssemblyName>VoltageServer</AssemblyName>
     <RootNamespace>VoltageServer</RootNamespace>
     <Product>Voltage Server</Product>
-    <!-- Bumped by release.ps1 for every release; see CHANGELOG.md. -->
-    <Version>1.15.0</Version>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- The SDK derives the file version and the version displayed by App from this value. -->
+    <Version>1.20.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- Same design as the Android launcher icon; regenerate with server\tools\make-icon.ps1. -->
     <ApplicationIcon>Assets\VoltageServer.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- .NET 11.0.1 WPF needs the mixed-mode DirectWriteForwarder.dll on disk.
+       Keep the whole bundle together when publishing one Windows executable. -->
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
   </PropertyGroup>
 
   <!-- Keep WPF types unambiguous (Application, MessageBox, Button…) next to Windows Forms. -->
@@ -39,8 +50,10 @@
        installer\DrinkPhotos.html), and no accounts or ratings, so the install folder holds no
        usernames or test passwords. -->
   <ItemGroup>
-    <Content Include="..\seed\drinks.csv" Link="seed\drinks.csv" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="..\..\installer\DrinkPhotos.html" Link="DrinkPhotos.html" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\seed\drinks.csv" LogicalName="Bundled.drinks.csv" />
+    <EmbeddedResource Include="..\..\installer\DrinkPhotos.html" LogicalName="Bundled.DrinkPhotos.html" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="Bundled.LICENSE" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.txt" LogicalName="Bundled.THIRD-PARTY-NOTICES.txt" />
   </ItemGroup>
 
 </Project>

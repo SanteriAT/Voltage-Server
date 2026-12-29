@@ -25,7 +25,7 @@ public partial class PairWindow : Window
         if (publicAddr != null)
         {
             AddressText.Text = publicAddr;
-            AddressHint.Text = localAddr != null ? $"At home on the same Wi-Fi you can also use {localAddr}. The QR code includes both." : "";
+            AddressHint.Text = "The phone gets only this address, not your home network's.";
         }
         else
         {

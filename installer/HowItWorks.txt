@@ -15,11 +15,11 @@ reinstalling or updating doesn't touch it. Back that folder up to keep your data
 
 HOW THE CONNECTION IS PROTECTED
 
-Phones reach the server through one TCP port (5443 unless you change it).
-On your router you forward that one port to this PC so phones can connect
+Phones reach the server through one port (5443 unless you change it). On
+your router you forward that one TCP port to this PC so phones can connect
 from anywhere. Everything is protected in layers:
 
-  1. Encryption. Every connection uses HTTPS (TLS 1.2/1.3). The server makes
+  1. Encryption. Every connection uses TLS or DTLS. The server makes
      its own certificate on first start; its key is encrypted and
      locked with your master password.
 
@@ -51,8 +51,8 @@ A lost or replaced phone can be removed on the Phones tab at any time.
 WHAT THIS SETUP DOES
 
   • Installs Voltage Server.
-  • Optionally opens Windows Firewall for Voltage Server: one inbound rule,
-    TCP on its port, for VoltageServer.exe only. It can also remove the
+  • Optionally opens Windows Firewall for Voltage Server: only its own
+    TCP port, for VoltageServer.exe only. It can also remove the
     broader rules Windows sometimes creates by itself (all ports, TCP and UDP).
   • Saves the port and your public address for the server.
 

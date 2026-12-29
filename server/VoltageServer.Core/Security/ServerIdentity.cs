@@ -22,9 +22,17 @@ public sealed class ServerIdentity
     /// <summary>Readable fingerprint for the Connection tab, e.g. "3F2A 91C0 …".</summary>
     public string Fingerprint => string.Join(' ', Convert.ToHexString(PublicKeyHash).Chunk(4).Select(c => new string(c)));
 
-    private ServerIdentity(X509Certificate2 cert)
+    /// <summary>SHA-256 of the whole certificate, which phones connecting through <see cref="Web.DirectServer"/> pin.</summary>
+    public byte[] CertificateHash { get; }
+
+    /// <summary>Secret for paired phones' connection passwords in <see cref="Web.DirectServer"/>. Follows the server key, also to a new PC.</summary>
+    internal byte[] ConnectionKey { get; }
+
+    private ServerIdentity(X509Certificate2 cert, byte[] connectionKey)
     {
         Certificate = cert;
+        CertificateHash = SHA256.HashData(cert.RawData);
+        ConnectionKey = connectionKey;
         PublicKeyHash = SHA256.HashData(cert.PublicKey.ExportSubjectPublicKeyInfo());
     }
 
@@ -73,6 +81,7 @@ public sealed class ServerIdentity
             File.WriteAllBytes(path, secure.Encrypt(pfx));
         }
         // Loaded from PKCS#12 (not an ephemeral key) so Windows' TLS stack can use it.
-        return new ServerIdentity(X509CertificateLoader.LoadPkcs12(pfx, null, X509KeyStorageFlags.UserKeySet));
+        return new ServerIdentity(X509CertificateLoader.LoadPkcs12(pfx, null, X509KeyStorageFlags.UserKeySet),
+            HMACSHA256.HashData(pfx, "Voltage connection v1"u8));
     }
 }

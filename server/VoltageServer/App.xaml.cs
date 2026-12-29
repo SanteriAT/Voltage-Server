@@ -49,6 +49,12 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        if (e.Args is ["--self-test"])
+        {
+            base.OnStartup(e);
+            Shutdown(OfflineCheck());
+            return;
+        }
         _ = SetCurrentProcessExplicitAppUserModelID(AppId + InstanceSuffix);
         _instance = new Mutex(true, InstanceName, out var first);
         string? running = null;
@@ -104,7 +110,7 @@ public partial class App : Application
 
             DataKey = key;
             DataBackup.BeforeVersionChange(DataDir, Version, Secure);
-            Store = new Store(DataDir, Path.Combine(AppContext.BaseDirectory, "seed"), Secure);
+            Store = BundledFiles.OpenStore(DataDir, Secure);
             Identity = ServerIdentity.LoadOrCreate(DataDir, Secure);
             Devices = new DeviceRegistry(Secure);
             Pairing = new Pairing(Identity, Devices);
@@ -117,7 +123,7 @@ public partial class App : Application
             Shutdown(1);
             return;
         }
-        Server = new ApiServer(Store, Identity, Devices, Pairing, Version);
+        Server = new ApiServer(Store, Identity, Devices, Pairing, Version) { PublicAddress = () => Settings.PublicAddress };
         var window = new MainWindow();
         MainWindow = window;
         Tray = new TrayIcon(open: ShowMainWindow, pair: () => { ShowMainWindow(); window.OpenPairing(); }, exit: ExitFromTray);
@@ -126,7 +132,7 @@ public partial class App : Application
         var signal = _showSignal;
         new Thread(() => { while (signal.WaitOne()) Dispatcher.BeginInvoke(ShowMainWindow); }) { IsBackground = true, Name = "show-signal" }.Start();
 
-        Autostart.RefreshIfEnabledElsewhere();
+        // Running this standalone copy must not replace the installed server's sign-in entry.
         // Start minimized: only the tray icon. Messages below still need the window, so show it for those.
         var minimized = Settings.StartMinimized && !ServerIdentity.WasReplaced && restored == null;
         if (minimized) Tray.NotifyStartedHidden();
@@ -197,7 +203,13 @@ public partial class App : Application
     {
         Exiting = true;
         Tray?.Dispose();
-        Server?.StopAsync().Wait(TimeSpan.FromSeconds(3));
+        if (Server != null)
+        {
+            // Off the UI thread, so stopping cannot wait for it.
+            var stopping = Task.Run(Server.StopAsync);
+            try { stopping.Wait(TimeSpan.FromSeconds(3)); }
+            catch (AggregateException) { /* Continue flushing paired devices on shutdown. */ }
+        }
         Devices?.Flush();
         _showSignal?.Dispose();
         _quitSignal?.Dispose();

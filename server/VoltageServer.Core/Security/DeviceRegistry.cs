@@ -46,6 +46,8 @@ public sealed class DeviceRegistry
         lock (_lock) return _byThumbprint.GetValueOrDefault(ThumbprintOf(cert));
     }
 
+    public bool Exists(string id) { lock (_lock) return _byThumbprint.Values.Any(d => d.Id == id); }
+
     public PairedDevice Add(X509Certificate2 cert, string name)
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();

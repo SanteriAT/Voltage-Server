@@ -28,6 +28,8 @@ Get the latest release from this repository's Releases page:
 | Mac with Apple silicon | `VoltageServer-mac-arm64-<version>.zip` |
 | Mac with Intel | `VoltageServer-mac-x64-<version>.zip` |
 
+If the latest release has no Mac files, use the newest one that has them (1.15.0).
+
 No .NET installation is needed. The Mac app isn't notarised yet; see `server-mac/README.md` for the
 one-time signing step.
 
@@ -35,7 +37,7 @@ one-time signing step.
 
 1. Install Voltage Server and choose a **master password**. It encrypts all data; without it (and
    with "Remember on this PC" off) the data and backups can't be opened.
-2. Forward one TCP port (default **5443**) on your router to the computer, and allow it through the
+2. Forward one port (default **5443**, TCP) on your router to the computer, and allow it through the
    firewall (the Windows installer and the Connection tab can add the rule).
 3. Enter your public IP address or host name on the Connection tab.
 4. In the phone app, tap **Pair with your server** and scan the QR code from **Phones → Pair a phone**.
@@ -115,13 +117,16 @@ is in `CHANGELOG.md`.
 
 ## API
 
-HTTPS with a client certificate; JSON. Protocol version 3 (reported by `/health`). Everything except
+HTTPS with a client certificate; JSON. The same requests also work over a WebRTC data channel on the
+same TCP port, with the same pairing code and device certificates; see
+`server/VoltageServer.Core/Web/DirectServer.cs`. Protocol version 3 (reported by `/health`). Everything except
 `/pair`, `/health`, `/auth/register`, `/auth/login`, `/auth/recovery/*` and `/drink_images/*` also
 needs `Authorization: Bearer <token>`, and writes under `/users/{username}` work only with that
 user's token.
 
 ```
 POST   /pair                                {code, deviceName} -> {deviceId, name}   (only while a code is active)
+DELETE /pair                                the paired phone removes itself
 GET    /health                              -> {name, version (protocol), appVersion, features}
 POST   /auth/register                       {username,password} -> {username,token,setupRequired,mustChangePassword}
 POST   /auth/login                          {username,password} -> {username,token,setupRequired,mustChangePassword}

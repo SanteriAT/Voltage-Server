@@ -1,0 +1,55 @@
+VOLTAGE SERVER 1.20.0    |    WINDOWS x64
+
+VoltageServer.exe sisältää palvelimen ja .NET-ajoympäristön. Muuta ei tarvitse
+asentaa. VoltageServer-Setup-1.20.0.exe asentaa saman ohjelman ja päivittää
+aiemmin asennetun version. Tiedot, asetukset ja paritetut puhelimet säilyvät.
+
+ENNEN KÄYNNISTÄMISTÄ
+
+1. Tee nykyisessä palvelimessa varmuuskopio valitsemalla Connection →
+   Back up now. Varmista, että tiedät pääsalasanan. Säilytä myös nykyinen EXE.
+
+2. Sulje vanha palvelin ilmaisinalueen Exit-valinnalla. Ikkunan rastista
+   palvelin jää taustalle. Älä käynnistä kahta palvelinta samalle
+   tietokansiolle.
+
+3. Siirrä EXE omaan pysyvään kansioon. Tiedostoa ei ole allekirjoitettu.
+   Tarkista sen eheys vertaamalla seuraavan PowerShell-komennon tulosta
+   SHA256.txt-tiedostoon.
+
+   Get-FileHash .\VoltageServer.exe -Algorithm SHA256
+
+4. Avaa VoltageServer.exe samalla Windows-käyttäjällä kuin aiemmin ja avaa
+   tietovarasto normaalisti. Ohjelma käyttää aiempaa Documents\Voltage Server
+   -kansiota. Varmista, että käyttäjätilit, juomat ja laitteet näkyvät.
+   Jos näet odottamatta uuden palvelimen luontiruudun, keskeytä ja tarkista
+   Windows-käyttäjä ja tietokansio ennen jatkamista.
+
+PUHELIMEN PARITUS
+
+1. Valitse Phones → Pair a phone.
+2. Skannaa QR-koodi Voltage-sovelluksella tai kirjoita osoite ja koodi.
+   Koodi toimii kerran ja enintään 10 minuuttia.
+3. Kirjaudu tilillä tai luo tili.
+
+Palvelin kuuntelee vain yhtä porttia, oletuksena 5443 (TCP). Ohjaa se
+reitittimestä tälle koneelle ja salli se palomuurissa
+(Connection → Allow through firewall). Muita portteja ei avata. Vain paritettu
+puhelin pääsee sisään. Muut yhteydet palvelin hylkää jo salausyhteyden
+muodostuksessa. Kadonneen puhelimen pääsy loppuu, kun poistat sen
+Phones-luettelosta.
+
+KÄYTÖN AIKANA
+
+• Tilit, arviot ja paritukset säilyvät palvelimen uudelleenkäynnistyksessä.
+• Ikkunan sulkeminen rastista jättää palvelimen käyntiin.
+• Käynnistys Windowsiin kirjauduttaessa on Connection-välilehden asetus. Pelkkä
+  tämän EXE:n avaaminen ei vaihda aiemmin asennetun ohjelman käynnistystä.
+• Älä anna käyttäjille palvelimen pääsalasanaa tai varmuuskopioita.
+
+LÄHDEKOODI
+
+Käännösohje on tiedostossa source\README-WINDOWS.md.
+
+© 2026 Santeri Ala-Turkia, MIT-lisenssi. Lisenssit ovat tiedostoissa LICENSE ja
+THIRD-PARTY-NOTICES.txt.

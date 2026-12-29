@@ -126,7 +126,7 @@ public sealed class App : Application
             return;
         }
 
-        Server = new ApiServer(Store, Identity, Devices, Pairing, Version);
+        Server = new ApiServer(Store, Identity, Devices, Pairing, Version) { PublicAddress = () => Settings.PublicAddress };
         _main = new MainWindow();
         Desktop.MainWindow = _main;
         CreateTray();

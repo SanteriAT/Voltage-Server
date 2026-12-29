@@ -37,7 +37,7 @@ internal sealed class PairWindow : Dialog<bool>
         if (publicAddr != null)
         {
             _address = publicAddr;
-            hint = localAddr != null ? $"At home on the same Wi-Fi you can also use {localAddr}. The QR code includes both." : "";
+            hint = "The phone gets only this address, not your home network's.";
         }
         else
         {

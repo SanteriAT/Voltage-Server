@@ -11,6 +11,16 @@ app works with any server that speaks the same protocol (currently version 3).
 Version numbers: **x.y.z**. Bump **z** for fixes, **y** for new features, **x** for big changes
 that need everyone to update (for example a new server protocol).
 
+## 1.20.0 — 2026-12-29 (Voltage Server for Windows)
+- More kinds of phones can connect, all on the same TCP port and with the same pairing: one QR code, or the address and code. The router and firewall need nothing new.
+- The pairing QR code, the copied text and the pairing reply hold only the public address, not the home network's address. Only if no public address is set does the code use the local one.
+- Fixed: Pair a phone jumped to the Reports tab behind the pairing window.
+
+## 1.17.0 — not released (Voltage Server for Windows)
+- Voltage Server is one EXE that needs nothing next to it.
+- Installer: updates an installed 1.15.0 in place and removes the program files the old version needed next to the EXE; data, settings and paired phones stay.
+- The server listens only on the phone port, and only paired phones can connect.
+
 ## 1.15.0 — 2026-12-04 (Voltage Server for Windows and Mac)
 - Check for updates (Connection tab): finds a newer version on the project's GitHub releases, checks the download's SHA-256 and, on Windows, installs it silently and restarts the server. On a Mac it saves the zip to Downloads with the steps to replace the app. It only checks when you click.
 

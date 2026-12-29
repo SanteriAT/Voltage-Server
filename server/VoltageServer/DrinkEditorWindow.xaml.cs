@@ -243,12 +243,17 @@ public partial class DrinkEditorWindow : Window
         return false;
     }
 
-    /// <summary>Opens DrinkPhotos.html (installed next to the program) in the browser.</summary>
+    /// <summary>Opens the embedded guide in the browser.</summary>
     private void PhotoGuide_Click(object sender, RoutedEventArgs e)
     {
-        var guide = Path.Combine(AppContext.BaseDirectory, "DrinkPhotos.html");
-        if (!File.Exists(guide)) { MessageBox.Show(this, "The photo guide isn't installed.", "Drink photo guide"); return; }
-        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(guide) { UseShellExecute = true });
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(BundledFiles.PhotoGuide()) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, "Drink photo guide");
+        }
     }
 
     private void RemoveImage_Click(object sender, RoutedEventArgs e)

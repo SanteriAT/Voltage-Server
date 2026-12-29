@@ -3,8 +3,8 @@ using System.Diagnostics;
 namespace VoltageServer.Security;
 
 /// <summary>
-/// Windows Firewall helper. The only opening Voltage Server needs is one inbound rule:
-/// TCP, its own port, for VoltageServer.exe only. Reading rules needs no admin rights;
+/// Windows Firewall helper. The only opening Voltage Server needs is its own TCP port,
+/// for VoltageServer.exe only. Reading rules needs no admin rights;
 /// changing them asks for permission through Windows (UAC).
 /// </summary>
 public static class Firewall
@@ -47,10 +47,11 @@ public static class Firewall
     public static bool Allow(int port)
     {
         var exe = ExePath;
+        var add = $"netsh advfirewall firewall add rule name=\"{RuleName}\" dir=in action=allow program=\"{exe}\" protocol=TCP localport={port} profile=private,public enable=yes";
         var cmd = string.Join(" & ",
             $"netsh advfirewall firewall delete rule name=\"{RuleName}\"",
             "netsh advfirewall firewall delete rule name=\"voltageserver.exe\"",
-            $"netsh advfirewall firewall add rule name=\"{RuleName}\" dir=in action=allow program=\"{exe}\" protocol=TCP localport={port} profile=private,public enable=yes");
+            add);
         try
         {
             using var p = Process.Start(new ProcessStartInfo("cmd.exe", $"/c {cmd}")

@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Security;
 using System.Security.Authentication;
 using System.Security.Cryptography.X509Certificates;
@@ -5,6 +6,7 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Server.Kestrel.Https;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -32,6 +34,62 @@ public sealed class ApiServer(Store store, ServerIdentity identity, DeviceRegist
     public int Port { get; private set; }
     public bool Running => _app != null;
 
+    /// <summary>The address phones use, without the port ("" if none is set).</summary>
+    public Func<string>? PublicAddress { get; set; }
+
+    private RequestDelegate? _pipeline;
+
+    /// <summary>Keeps the whole request pipeline (routing, checks and endpoints), so requests from <see cref="DirectServer"/> use it too.</summary>
+    private sealed class Tap(ApiServer owner) : IStartupFilter
+    {
+        public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
+        {
+            app.Use(rest => owner._pipeline = rest);
+            next(app);
+        };
+    }
+
+    private sealed class HasBody : IHttpRequestBodyDetectionFeature { public bool CanHaveBody => true; }
+
+    /// <summary>One request from <see cref="DirectServer"/>. The certificate is the one the phone proved it holds.</summary>
+    internal async Task<(int Status, string? Type, byte[] Body)> HandleAsync(string method, string target, string? token, byte[]? body,
+        X509Certificate2 certificate, IPAddress from)
+    {
+        var (app, pipeline) = (_app, _pipeline);
+        if (app == null || pipeline == null) return (503, null, []);
+        var query = target.IndexOf('?');
+        var path = query < 0 ? target : target[..query];
+        if (!path.StartsWith('/') || body?.Length > 64 * 1024) return (400, null, []);
+        var decoded = PathString.FromUriComponent(path);
+        if (decoded.Value!.Split('/', '\\').Any(p => p is "." or "..")) return (400, null, []);
+        var ctx = new DefaultHttpContext { RequestServices = app.Services };
+        ctx.Connection.ClientCertificate = certificate;
+        ctx.Connection.RemoteIpAddress = from;
+        ctx.Request.Method = method;
+        ctx.Request.Scheme = "https";
+        ctx.Request.Host = new HostString("voltage");
+        ctx.Request.Path = decoded;
+        if (query >= 0) ctx.Request.QueryString = new QueryString(target[query..]);
+        if (!string.IsNullOrEmpty(token)) ctx.Request.Headers.Authorization = "Bearer " + token;
+        if (body != null)
+        {
+            ctx.Request.Body = new MemoryStream(body);
+            ctx.Request.ContentLength = body.Length;
+            ctx.Request.ContentType = "application/json";
+            ctx.Features.Set<IHttpRequestBodyDetectionFeature>(new HasBody());
+        }
+        using var answer = new MemoryStream();
+        ctx.Response.Body = answer;
+        try
+        {
+            await pipeline(ctx);
+            await ctx.Response.CompleteAsync();
+        }
+        catch (Exception e) when (e is BadHttpRequestException or IOException) { return (e is BadHttpRequestException b ? b.StatusCode : 500, null, []); }
+        return (ctx.Response.StatusCode, ctx.Response.ContentType, answer.ToArray());
+    }
+
+
     /// <summary>One line per request, e.g. "12:01:33  Pixel 10  PUT /users/alex/ratings/xl  200".</summary>
     public event Action<string>? Log;
 
@@ -40,25 +98,39 @@ public sealed class ApiServer(Store store, ServerIdentity identity, DeviceRegist
         await StopAsync();
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { ContentRootPath = AppContext.BaseDirectory });
         builder.Logging.ClearProviders();
+        var direct = new DirectServer(identity, devices, pairing, this);
         builder.WebHost.ConfigureKestrel(k =>
         {
             k.AddServerHeader = false;
             k.Limits.MaxRequestBodySize = 64 * 1024;
-            k.ListenAnyIP(port, listen => listen.UseHttps(new TlsHandshakeCallbackOptions
+            k.ListenAnyIP(port, listen =>
             {
-                HandshakeTimeout = TimeSpan.FromSeconds(10),
-                OnConnection = _ => ValueTask.FromResult(new SslServerAuthenticationOptions
+                listen.Use(tls => async connection =>
                 {
-                    ServerCertificate = identity.Certificate,
-                    EnabledSslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13,
-                    ClientCertificateRequired = true,
-                    CertificateRevocationCheckMode = X509RevocationMode.NoCheck,
-                    RemoteCertificateValidationCallback = (_, cert, _, _) => AcceptPhone(cert),
-                }),
-            }));
+                    switch (await DirectServer.IsDirectAsync(connection))
+                    {
+                        case true: await direct.ServeAsync(connection); break;
+                        case false: await tls(connection); break;
+                        default: connection.Abort(); break; // connected but said nothing
+                    }
+                });
+                listen.UseHttps(new TlsHandshakeCallbackOptions
+                {
+                    HandshakeTimeout = TimeSpan.FromSeconds(10),
+                    OnConnection = _ => ValueTask.FromResult(new SslServerAuthenticationOptions
+                    {
+                        ServerCertificate = identity.Certificate,
+                        EnabledSslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13,
+                        ClientCertificateRequired = true,
+                        CertificateRevocationCheckMode = X509RevocationMode.NoCheck,
+                        RemoteCertificateValidationCallback = (_, cert, _, _) => AcceptPhone(cert),
+                    }),
+                });
+            });
         });
         builder.Services.ConfigureHttpJsonOptions(o =>
             o.SerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.Never);
+        builder.Services.AddSingleton<IStartupFilter>(new Tap(this));
         var app = builder.Build();
         app.Use(async (ctx, next) =>
         {
@@ -139,6 +211,14 @@ public sealed class ApiServer(Store store, ServerIdentity identity, DeviceRegist
             var d = pairing.Pair(body.Code ?? "", ctx.Connection.ClientCertificate, body.DeviceName ?? "");
             return Results.Ok(new { deviceId = d.Id, name = d.Name });
         }));
+
+        // A phone unpairs itself.
+        app.MapDelete("/pair", (HttpContext ctx) =>
+        {
+            if (ctx.Items["device"] is not PairedDevice d) return Error("This phone isn't paired with the server", 403);
+            devices.Remove(d.Id);
+            return Results.NoContent();
+        });
 
         app.MapPost("/auth/register", (Credentials c) => Guard(() =>
         {

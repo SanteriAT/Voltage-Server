@@ -71,7 +71,8 @@ if ($doWindows) {
     Write-Host "Windows: building Voltage Server $Version..."
     # Start from an empty folder, so nothing from an older build (like the old drink photos) ends up in the installer.
     if (Test-Path 'server\publish') { Remove-Item -Recurse -Force 'server\publish' }
-    dotnet publish server\VoltageServer -c Release -r win-x64 --self-contained true -o server\publish -v q -nologo
+    # One EXE with everything in it, built like Build-Exe.ps1 does.
+    dotnet publish server\VoltageServer -c Release -r win-x64 --self-contained true -p:PublishRuntimeIdentifier=win-x64 -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o server\publish -v q -nologo
     if ($LASTEXITCODE -ne 0) { throw 'Server build failed' }
     & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=$Version" installer\VoltageServer.iss
     if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
