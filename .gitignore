@@ -6,11 +6,13 @@ obj/
 out/
 server/publish/
 server-mac/dist/
+server-linux/dist/
 installer/Output/
 
 # Release files are big: attach them to a GitHub release instead of committing them.
 # (releases/README.md and SHA256SUMS.txt are still committed.)
 releases/windows/
 releases/mac/
+releases/linux/
 
 .idea/

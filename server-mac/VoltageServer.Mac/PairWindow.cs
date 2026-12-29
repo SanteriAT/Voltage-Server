@@ -63,13 +63,13 @@ internal sealed class PairWindow : Dialog<bool>
             Ui.Overline("Or type them in"),
             Ui.Label("Server address"),
             new SelectableTextBlock { Text = _address, FontFamily = Ui.Mono, FontSize = 16 },
-            Ui.Muted(hint, 12).With(t => t.MaxWidth = 320),
+            Ui.Muted(hint, 12).With(t => { t.MaxWidth = 320; t.HorizontalAlignment = HorizontalAlignment.Left; }),
             Ui.Label("Pairing code"),
             _codeText,
-            _expiry,
+            _expiry.With(t => { t.MaxWidth = 320; t.HorizontalAlignment = HorizontalAlignment.Left; }),
             _result.Margin(0, 10, 0, 0),
             Ui.Muted("Works for one phone, once. Pair only phones you trust.", 12).Margin(0, 10, 0, 0));
-        right.MaxWidth = 340;
+        // No width limit here: the code must show whole, however wide this computer's font is.
         right.Margin = new Thickness(28, 0, 0, 0);
 
         var buttons = Ui.Row(copy, _cancelCode, _close);

@@ -12,7 +12,7 @@ internal static class Ui
 {
     public static readonly Color GoldColor = Color.Parse("#C9A227");
     public static readonly IBrush Gold = new SolidColorBrush(GoldColor);
-    public static readonly FontFamily Mono = new("Menlo, Consolas, monospace");
+    public static readonly FontFamily Mono = new("Menlo, Consolas, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace");
 
     public static TextBlock Overline(string text, double top = 0) => new()
     {

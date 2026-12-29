@@ -9,7 +9,7 @@ namespace VoltageServer.Data;
 /// password (PBKDF2-SHA256, 600,000 iterations). The vault travels with the data folder and inside
 /// every backup, so the data can be opened on any PC with the master password.
 /// <para>"Remember on this computer" also keeps the data key in the Windows account (DPAPI) or the
-/// macOS keychain, so the server starts without asking (see <see cref="RememberedKey"/>).</para>
+/// macOS keychain or Linux keyring, so the server starts without asking (see <see cref="RememberedKey"/>).</para>
 /// </summary>
 public static class Vault
 {
@@ -28,6 +28,8 @@ public static class Vault
 
     public static bool Exists(string dataDir) => File.Exists(VaultPath(dataDir));
     public static bool IsRemembered => RememberedKey.Exists;
+    /// <summary>False on a Linux computer that has nowhere safe to keep the key.</summary>
+    public static bool CanRemember => RememberedKey.IsSupported;
 
     /// <summary>The 1.8.0 key (DPAPI only), if this PC has one and no vault exists yet.</summary>
     public static byte[]? LegacyKey()

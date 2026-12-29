@@ -37,7 +37,7 @@ internal sealed class DrinkEditorWindow : Dialog<bool>
     private readonly TextBlock _dropHint = new() { Text = "Drop a photo here\nor click to choose", TextAlignment = TextAlignment.Center, Opacity = 0.6, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     private readonly Border _dropZone;
     private readonly CheckBox _clean = new() { Content = "Clean up grey or black backgrounds", IsChecked = true };
-    private readonly TextBlock _imageInfo = Ui.Muted("Any format: JPG, PNG, WebP, HEIC… It's turned into a JPG on a white background.", 12);
+    private readonly TextBlock _imageInfo = Ui.Muted((OperatingSystem.IsLinux() ? "JPG, PNG, WebP, GIF or BMP." : "Any format: JPG, PNG, WebP, HEIC…") + " It's turned into a JPG on a white background.", 12);
     private readonly Button _removeImageButton;
     private readonly TextBlock _error = new() { Foreground = Brushes.IndianRed, TextWrapping = TextWrapping.Wrap };
     private readonly Button _save;
@@ -85,7 +85,7 @@ internal sealed class DrinkEditorWindow : Dialog<bool>
             _dropZone,
             Ui.Row(Ui.Button("Choose file…", ChooseFileAsync), Ui.Button("Paste", PasteAsync), _removeImageButton),
             _clean,
-            _imageInfo.With(t => t.MaxWidth = 300),
+            _imageInfo.With(t => { t.MaxWidth = 300; t.HorizontalAlignment = HorizontalAlignment.Left; }),
             Ui.Button("Drink photo guide", OpenPhotoGuide));
 
         var nameRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,12,*") };

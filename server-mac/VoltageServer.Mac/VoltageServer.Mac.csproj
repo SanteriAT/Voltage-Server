@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Voltage Server for macOS. The window is Avalonia; everything else (data, encryption, pairing, the
+    Voltage Server for macOS and Linux. The window is Avalonia; everything else (data, encryption, pairing, the
     HTTPS API) is VoltageServer.Core, the same code the Windows server runs. Build the .app with
-    server-mac/build-mac.sh. It also runs on Windows, which is handy for testing.
+    server-mac/build-mac.sh and the Linux package with server-linux/build-linux.sh. It also runs on Windows, which is handy for testing.
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -14,7 +14,7 @@
     <RootNamespace>VoltageServer.Mac</RootNamespace>
     <Product>Voltage Server</Product>
     <!-- Bumped by release.ps1 for every release; see CHANGELOG.md. -->
-    <Version>1.15.0</Version>
+    <Version>1.20.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>Assets\VoltageServer.ico</ApplicationIcon>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>

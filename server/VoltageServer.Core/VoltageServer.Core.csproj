@@ -2,9 +2,9 @@
 
   <!--
     Everything that makes Voltage Server a Voltage Server, shared by the Windows server (WPF) and the
-    Mac server (Avalonia): the data store, encryption and master password, pairing and the HTTPS API.
-    Both servers use this exact code, so their data, backups and protocol are identical: a backup made
-    on Windows restores on a Mac and the other way round, and every phone app talks to either.
+    Mac and Linux server (Avalonia): the data store, encryption and master password, pairing and the HTTPS API.
+    They all use this exact code, so their data, backups and protocol are identical: a backup made
+    on Windows restores on a Mac or Linux and the other way round, and every phone app talks to any of them.
   -->
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -18,7 +18,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <!-- Pairing QR codes (MIT). -->
     <PackageReference Include="QRCoder" Version="1.8.1" />
-    <!-- DTLS for phones that connect over UDP (MIT); .NET has TLS only. -->
+    <!-- DTLS for phones that connect through DirectServer (MIT); .NET has TLS only. -->
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
     <!-- Windows DPAPI, used only on Windows (older data, "Remember on this PC"). -->
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />

@@ -18,7 +18,7 @@ public sealed record UpdateInfo(
 
 /// <summary>
 /// Checks the project's GitHub releases for a newer version and downloads its installer (Windows) or
-/// zip (Mac). Only asked when the user clicks Check for updates: nothing is sent on its own. The request
+/// archive (Mac, Linux). Only asked when the user clicks Check for updates: nothing is sent on its own. The request
 /// goes to api.github.com and carries no data from this server, only "VoltageServer/&lt;version&gt;" as
 /// its user agent. A download is used only if its SHA-256 matches the one GitHub (or the release's
 /// SHA256SUMS.txt) lists for it.
@@ -34,7 +34,11 @@ public static class Updates
     public static string FileNameFor(string version) =>
         OperatingSystem.IsWindows()
             ? $"VoltageServer-Setup-{version}.exe"
-            : $"VoltageServer-mac-{(RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? "arm64" : "x64")}-{version}.zip";
+            : OperatingSystem.IsLinux()
+            ? $"VoltageServer-linux-{Arch}-{version}.tar.gz"
+            : $"VoltageServer-mac-{Arch}-{version}.zip";
+
+    private static string Arch => RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? "arm64" : "x64";
 
     private static HttpClient NewClient(string currentVersion, TimeSpan timeout)
     {

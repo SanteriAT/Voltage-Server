@@ -1,6 +1,6 @@
 # Changelog
 
-Changes to Voltage Server for Windows and Mac. Every change gets a new version number, and each
+Changes to Voltage Server for Windows, Mac and Linux. Every change gets a new version number, and each
 release is kept in `releases\` (see `releases\README.md` for going back to an earlier one).
 Make a release with `.\release.ps1 -Version x.y.z -Notes "…"`.
 
@@ -11,10 +11,12 @@ app works with any server that speaks the same protocol (currently version 3).
 Version numbers: **x.y.z**. Bump **z** for fixes, **y** for new features, **x** for big changes
 that need everyone to update (for example a new server protocol).
 
-## 1.20.0 — 2026-12-29 (Voltage Server for Windows)
+## 1.20.0 — 2026-12-29 (Voltage Server for Windows, Mac and Linux)
+- New: Voltage Server for Linux (x64 and arm64), with the same window as on a Mac. It installs for the current user with install.sh and keeps the remembered key in the desktop's keyring. Backups move between Windows, Mac and Linux.
 - More kinds of phones can connect, all on the same TCP port and with the same pairing: one QR code, or the address and code. The router and firewall need nothing new.
 - The pairing QR code, the copied text and the pairing reply hold only the public address, not the home network's address. Only if no public address is set does the code use the local one.
 - Fixed: Pair a phone jumped to the Reports tab behind the pairing window.
+- Mac: the app is signed (ad hoc) in the release, so it no longer has to be signed in Terminal.
 
 ## 1.17.0 — not released (Voltage Server for Windows)
 - Voltage Server is one EXE that needs nothing next to it.

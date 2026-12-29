@@ -1,15 +1,28 @@
 # Voltage Server for Mac
 
-The same server as the Windows one, with a Mac window. Everything that matters for compatibility
-lives in `server/VoltageServer.Core`, which both servers use unchanged:
+The same server as the Windows one, with its own window, which the Linux version uses too (see
+`server-linux/README.md`). Everything that matters for compatibility
+lives in `server/VoltageServer.Core`, which all the servers use unchanged:
 
 - the HTTPS API with per-phone certificates and pairing codes (protocol version 3),
 - the encrypted data folder (AES-256-GCM `.vlt` files) and the master password (`vault.key`),
 - backups (`.vltbak`).
 
-So Android phones and iPhones pair and talk to either server the same way, and a backup made on
-Windows restores on a Mac (and the other way round) with the master password. Paired phones keep
+So Android phones and iPhones pair and talk to every server the same way, and a backup made on
+Windows restores on a Mac or Linux (and the other way round) with the master password. Paired phones keep
 working after a move, because the server's TLS key moves with the data.
+
+## Install
+
+Unzip `VoltageServer-mac-arm64-<version>.zip` (Apple silicon) or `VoltageServer-mac-x64-<version>.zip`
+(Intel) and drag **Voltage Server** to Applications. The app isn't notarised by Apple, so macOS blocks
+it the first time: open it once, then choose **Open Anyway** in System Settings → Privacy & Security.
+
+If macOS says the app is damaged (releases up to 1.15.0 weren't signed), run this in Terminal:
+
+```bash
+cd /Applications && xattr -cr "Voltage Server.app" && codesign --force --deep --sign - "Voltage Server.app"
+```
 
 ## What's where on the Mac
 
@@ -38,15 +51,11 @@ Needs the .NET 11 SDK (`brew install --cask dotnet-sdk` or from dot.net).
 ```
 
 It writes `server-mac/dist/<arch>/Voltage Server.app` (signed ad hoc) and a zip of it. Copy the
-app to Applications. It isn't notarised, so the first time open it with right-click → Open (or
-System Settings → Privacy & Security → Open Anyway).
+app to Applications.
 
 `release.ps1 -Target Mac` on Windows builds the same app for both architectures into
-`releases\mac\`, but can't sign it. After unzipping on the Mac, sign it once:
-
-```bash
-xattr -cr "Voltage Server.app" && codesign --force --deep --sign - "Voltage Server.app"
-```
+`releases\mac\`, but can't sign it: those need the `codesign` line above. Zips for a GitHub release
+should come from `build-mac.sh`.
 
 ## Firewall and router
 
@@ -63,7 +72,7 @@ background, cropped, at most 600 px JPG).
 
 ## Testing on Windows
 
-The Mac server also runs on Windows, which is how it was tested:
+The same program also runs on Windows, which is how it was tested:
 
 ```powershell
 dotnet run --project server-mac\VoltageServer.Mac

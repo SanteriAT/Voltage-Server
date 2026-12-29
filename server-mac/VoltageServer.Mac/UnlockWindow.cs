@@ -9,16 +9,16 @@ namespace VoltageServer.Mac;
 
 /// <summary>
 /// Shown at start when the data key isn't remembered on this Mac: unlock with the master password, set one
-/// up for a new server, or restore a backup made on another computer (Windows or Mac).
+/// up for a new server, or restore a backup made on another computer (Windows, Mac or Linux).
 /// </summary>
 internal sealed class UnlockWindow : Dialog<bool>
 {
     private readonly string _dataDir;
     private readonly bool _unlock;
     private readonly byte[]? _legacyKey;
-    private readonly TextBox _password = new() { PasswordChar = '•', Width = 380 };
-    private readonly TextBox _confirm = new() { PasswordChar = '•', Width = 380 };
-    private readonly CheckBox _remember = new() { Content = $"Remember on this {App.Machine} (start without asking)", IsChecked = true };
+    private readonly TextBox _password = new() { PasswordChar = '•', Width = 380, HorizontalAlignment = HorizontalAlignment.Left };
+    private readonly TextBox _confirm = new() { PasswordChar = '•', Width = 380, HorizontalAlignment = HorizontalAlignment.Left };
+    private readonly CheckBox _remember = new() { Content = $"Remember on this {App.Machine} (start without asking)", IsChecked = Vault.CanRemember, IsEnabled = Vault.CanRemember };
     private readonly TextBlock _error = new() { Foreground = Brushes.IndianRed, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) };
 
     public byte[]? Key { get; private set; }
@@ -33,7 +33,7 @@ internal sealed class UnlockWindow : Dialog<bool>
         var hasData = File.Exists(Path.Combine(dataDir, "drinks.csv"));
         Title = "Voltage Server";
         ShowInTaskbar = true;
-        Width = 480;
+        Width = OperatingSystem.IsLinux() ? 560 : 480; // its fonts are wider
         SizeToContent = SizeToContent.Height;
 
         string heading, intro, ok;
@@ -56,7 +56,7 @@ internal sealed class UnlockWindow : Dialog<bool>
         {
             heading = "Welcome to Voltage Server";
             intro = "Choose a master password. It protects the accounts, ratings and paired phones, and lets you move the server " +
-                    "to another computer later. Moving from another PC or Mac? Restore its backup instead.";
+                    "to another computer later. Moving from another computer? Restore its backup instead.";
             ok = "Create server";
             canRestore = true;
         }
@@ -94,6 +94,7 @@ internal sealed class UnlockWindow : Dialog<bool>
             });
         }
         body.Children.Add(_remember.Margin(0, 12, 0, 0));
+        if (!Vault.CanRemember) body.Children.Add(Ui.Muted(App.NoKeyringHint, 12).Margin(28, 2, 0, 0));
         body.Children.Add(_error);
         body.Children.Add(buttons);
         Content = new Border { Padding = new Thickness(28, 22), Child = body };

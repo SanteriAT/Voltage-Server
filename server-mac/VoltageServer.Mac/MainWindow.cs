@@ -18,7 +18,7 @@ using Path = System.IO.Path;
 
 namespace VoltageServer.Mac;
 
-/// <summary>The server window: Drinks, Users, Phones and Connection, like the Windows server.</summary>
+/// <summary>The server window: Drinks, Users, Reports, Phones and Connection, like the Windows server.</summary>
 internal sealed class MainWindow : Window
 {
     private readonly ObservableCollection<DrinkRow> _visible = [];
@@ -39,11 +39,13 @@ internal sealed class MainWindow : Window
     private readonly TextBox _port = new() { Width = 110 };
     private readonly TextBox _addresses = new() { IsReadOnly = true, FontFamily = Ui.Mono, FontSize = 13, TextWrapping = TextWrapping.Wrap, AcceptsReturn = true, MinHeight = 44 };
     private readonly TextBox _fingerprint = new() { IsReadOnly = true, FontFamily = Ui.Mono, FontSize = 12, TextWrapping = TextWrapping.Wrap };
-    private readonly CheckBox _rememberBox = new() { Content = $"Remember on this {App.Machine} (start without asking)" };
+    private readonly CheckBox _rememberBox = new() { Content = $"Remember on this {App.Machine} (start without asking)", IsEnabled = Vault.CanRemember };
     private readonly CheckBox _autostartBox = new() { Content = $"Start Voltage Server when I log in to this {App.Machine}", IsEnabled = Autostart.IsSupported };
-    private readonly CheckBox _startMinimizedBox = new() { Content = OperatingSystem.IsMacOS() ? "Start hidden in the menu bar" : "Start minimized to the tray" };
+    private readonly CheckBox _startMinimizedBox = new() { Content = OperatingSystem.IsMacOS() ? "Start hidden in the menu bar" : OperatingSystem.IsLinux() ? "Start with the window hidden" : "Start minimized to the tray" };
     private readonly TextBlock _startingHint = Ui.Muted("", 12);
     private readonly TextBlock _updateText = Ui.Muted("Looks for a newer Voltage Server on GitHub, only when you click. It's saved to Downloads, ready to replace this one; your data and paired phones stay.");
+    private readonly SelectableTextBlock _firewallText = new() { Opacity = 0.7, FontSize = 13, TextWrapping = TextWrapping.Wrap };
+    private TabItem _phonesTab = null!;
     private readonly ProgressBar _updateProgress = new() { Width = 160, Height = 6, Minimum = 0, Maximum = 1, VerticalAlignment = VerticalAlignment.Center, IsVisible = false };
     private Button _updateButton = null!;
     private UpdateInfo? _update;
@@ -80,7 +82,7 @@ internal sealed class MainWindow : Window
             new TabItem { Header = "Drinks", Content = DrinksTab(), FontSize = 18 },
             new TabItem { Header = "Users", Content = UsersTab(), FontSize = 18 },
             _reportsTab = new TabItem { Header = "Reports", Content = ReportsTab(), FontSize = 18 },
-            new TabItem { Header = "Phones", Content = PhonesTab(), FontSize = 18 },
+            _phonesTab = new TabItem { Header = "Phones", Content = PhonesTab(), FontSize = 18 },
             new TabItem { Header = "Connection", Content = ConnectionTab(), FontSize = 18 },
         };
         var root = new DockPanel { Margin = new Thickness(24, 16, 24, 20) };
@@ -133,7 +135,7 @@ internal sealed class MainWindow : Window
 
     private Control DrinksTab()
     {
-        var add = Ui.Button("＋  Add drink", async () => await new DrinkEditorWindow(null).Run(this), accent: true);
+        var add = Ui.Button("+  Add drink", async () => await new DrinkEditorWindow(null).Run(this), accent: true);
         var bar = new DockPanel { Margin = new Thickness(0, 12, 0, 10) };
         DockPanel.SetDock(add, Dock.Right);
         bar.Children.Add(add);
@@ -203,7 +205,7 @@ internal sealed class MainWindow : Window
     private Control UsersTab()
     {
         var buttons = Ui.Row(
-            Ui.Button("＋  Add user…", AddUser, accent: true),
+            Ui.Button("+  Add user…", AddUser, accent: true),
             Ui.Button("Rename…", RenameUser),
             Ui.Button("Set temporary password…", SetPassword),
             Ui.Button("Clear security questions…", ClearQuestions),
@@ -286,7 +288,7 @@ internal sealed class MainWindow : Window
 
     private Control PhonesTab()
     {
-        var buttons = Ui.Row(Ui.Button("＋  Pair a phone", OpenPairing, accent: true), Ui.Button("Remove phone…", RemovePhone));
+        var buttons = Ui.Row(Ui.Button("+  Pair a phone", OpenPairing, accent: true), Ui.Button("Remove phone…", RemovePhone));
         var bar = new DockPanel { Margin = new Thickness(0, 12, 0, 10) };
         DockPanel.SetDock(buttons, Dock.Right);
         bar.Children.Add(buttons);
@@ -310,22 +312,18 @@ internal sealed class MainWindow : Window
 
     private Control ConnectionTab()
     {
-        var firewall = OperatingSystem.IsMacOS()
-            ? "If the macOS firewall is on, macOS asks the first time whether Voltage Server may accept incoming connections: choose Allow. " +
-              "You can check it in System Settings → Network → Firewall → Options."
-            : "This test build doesn't manage the firewall. Use the Windows server for that.";
         var left = Ui.Column(0,
             Ui.Overline("Public address"),
             Ui.Muted("Your static public IP (or a host name). Phones outside your home network connect to this; it's shown with every pairing code."),
             Ui.Row(_publicAddress, Ui.Button("Save", SavePublicAddress)).Margin(0, 8, 0, 0),
 
-            Ui.Overline("Port (HTTPS, TCP)", 22),
+            Ui.Overline("Port (TCP)", 22),
             Ui.Row(_port, Ui.Button("Restart server", RestartServer)),
             Ui.Muted($"On your router, forward this one TCP port to this {App.Machine}'s local address (below). Don't forward anything else.").Margin(0, 6, 0, 0),
             _addresses.Margin(0, 8, 0, 0),
 
             Ui.Overline("Firewall", 22),
-            Ui.Muted(firewall),
+            _firewallText,
 
             Ui.Overline("Server certificate", 22),
             Ui.Muted("Phones remember this server's public key when they pair and refuse any other server. Fingerprint:"),
@@ -334,19 +332,24 @@ internal sealed class MainWindow : Window
             Ui.Overline("Data folder", 22),
             new SelectableTextBlock { Text = App.DataDir, TextWrapping = TextWrapping.Wrap },
             Ui.Muted("Accounts, ratings, friends and paired phones are stored encrypted (AES-256), locked with the master password. " +
-                     "Backups work on both Windows and Mac: to move the server, Back up now, copy the backup to the new computer, " +
+                     "Backups work on Windows, Mac and Linux: to move the server, Back up now, copy the backup to the new computer, " +
                      "install Voltage Server there and choose Restore a backup from another computer.").Margin(0, 4, 0, 0),
             Ui.Row(Ui.Button("Open data folder", () => App.OpenFolder(App.DataDir)), Ui.Button("Back up now", BackupNow), Ui.Button("Restore a backup…", RestoreAsync)).Margin(0, 8, 0, 0),
 
             Ui.Overline("Master password", 22),
             _rememberBox,
-            Ui.Muted("Off: the master password is asked every time Voltage Server starts. On: the key is kept in your login keychain.", 12).Margin(28, 2, 0, 0),
+            Ui.Muted(!Vault.CanRemember ? App.NoKeyringHint : "Off: the master password is asked every time Voltage Server starts. On: the key is kept in your login " +
+                     (OperatingSystem.IsLinux() ? "keyring." : "keychain."), 12).Margin(28, 2, 0, 0),
             Ui.Button("Change master password…", ChangeMasterPassword).Margin(0, 8, 0, 0),
 
             Ui.Overline("Starting", 22),
             _autostartBox,
             _startMinimizedBox.Margin(0, 6, 0, 0),
             _startingHint.Margin(28, 2, 0, 0),
+            Ui.Column(0,
+                Ui.Muted("Closing the window keeps the server running. To see it again, use the tray icon, or open Voltage Server from the app menu again."),
+                Ui.Button("Quit Voltage Server…", App.AskToQuit).Margin(0, 8, 0, 0))
+                .With(c => c.IsVisible = OperatingSystem.IsLinux()).Margin(0, 10, 0, 0),
 
             Ui.Overline("Updates", 22),
             _updateText,
@@ -373,7 +376,7 @@ internal sealed class MainWindow : Window
         try
         {
             await App.Server.StartAsync(port);
-            SetStatus(Brushes.LimeGreen, $"Running · HTTPS port {port} · {App.Devices.All().Count} paired phones");
+            ShowRunning();
         }
         catch (Exception e)
         {
@@ -385,7 +388,18 @@ internal sealed class MainWindow : Window
         }
         _addresses.Text = string.Join(Environment.NewLine, LanAddresses().Select(ip => $"This {App.Machine} on the local network: {ip}:{port}"));
         if (_addresses.Text.Length == 0) _addresses.Text = "No network connection found";
+        _firewallText.Text = OperatingSystem.IsMacOS()
+            ? "If the macOS firewall is on, macOS asks the first time whether Voltage Server may accept incoming connections: choose Allow. " +
+              "You can check it in System Settings → Network → Firewall → Options."
+            : OperatingSystem.IsLinux()
+            ? "If this PC has a firewall, open only the port above in a terminal.\n" +
+              $"Ubuntu, Debian, Mint:  sudo ufw allow {port}/tcp\n" +
+              $"Fedora, openSUSE:  sudo firewall-cmd --permanent --add-port={port}/tcp && sudo firewall-cmd --reload"
+            : "This test build doesn't manage the firewall. Use the Windows server for that.";
     }
+
+    private void ShowRunning() =>
+        SetStatus(Brushes.LimeGreen, $"Running · port {App.Server.Port} · {App.Devices.All().Count} paired phones");
 
     private void SetStatus(IBrush dot, string text)
     {
@@ -439,15 +453,14 @@ internal sealed class MainWindow : Window
         var all = App.Devices.All();
         _phoneList.ItemsSource = all;
         _phoneList.SelectedItem = all.FirstOrDefault(d => d.Id == selected);
-        if (App.Server?.Running == true)
-            SetStatus(Brushes.LimeGreen, $"Running · HTTPS port {App.Server.Port} · {all.Count} paired phones");
+        if (App.Server?.Running == true) ShowRunning();
     }
 
     /// <summary>Opens the pairing window (from the menu bar or the Phones tab).</summary>
     public async Task OpenPairing()
     {
         if (OwnedWindows.OfType<PairWindow>().FirstOrDefault() is { } open) { open.Activate(); return; }
-        _tabs.SelectedIndex = 2;
+        _tabs.SelectedItem = _phonesTab;
         await new PairWindow().Run(this);
     }
 
@@ -614,18 +627,23 @@ internal sealed class MainWindow : Window
                 _updateProgress.Value = p;
                 _updateText.Text = $"Downloading {u.Version}… {p:P0}";
             });
-            var downloads = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+            var downloads = DownloadsDir();
             var zip = await Updates.DownloadAsync(u, App.Version, downloads, progress);
             _updateText.Text = $"Downloaded {u.FileName} to Downloads (checksum verified).";
             RevealFile(zip);
             await Dialogs.Message(this, title,
                 $"{u.FileName} is in your Downloads folder, and its checksum matches the release.\n\n" +
-                "To install it:\n" +
+                "To install it:\n" + (OperatingSystem.IsLinux()
+                ? "In a terminal, run these two commands. The installer stops this server first.\n" +
+                  $"   cd \"{downloads}\" && tar -xzf {u.FileName}\n" +
+                  $"   ./{u.FileName.Replace(".tar.gz", "")}/install.sh\n" +
+                  "Then open Voltage Server again. Your data and paired phones stay, and a backup is made first."
+                :
                 "1. Quit Voltage Server (menu bar bolt → Quit Voltage Server).\n" +
                 "2. Double-click the zip, then drag Voltage Server to Applications and choose Replace.\n" +
                 "3. In Terminal, sign it once (it isn't notarised):\n" +
                 "   cd /Applications && xattr -cr \"Voltage Server.app\" && codesign --force --deep --sign - \"Voltage Server.app\"\n" +
-                "4. Open Voltage Server again. Your data and paired phones stay, and a backup is made first.");
+                "4. Open Voltage Server again. Your data and paired phones stay, and a backup is made first."));
         }
         catch (UpdateException ex)
         {
@@ -639,8 +657,27 @@ internal sealed class MainWindow : Window
         }
     }
 
+    /// <summary>The Downloads folder; on Linux its name depends on the language, so ask the desktop.</summary>
+    private static string DownloadsDir()
+    {
+        if (OperatingSystem.IsLinux())
+            try
+            {
+                using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("xdg-user-dir", "DOWNLOAD") { RedirectStandardOutput = true, UseShellExecute = false })!;
+                var dir = p.StandardOutput.ReadToEnd().Trim();
+                if (Path.IsPathRooted(dir)) return dir;
+            }
+            catch { /* not installed */ }
+        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+    }
+
     private static void RevealFile(string path)
     {
+        if (OperatingSystem.IsLinux())
+        {
+            try { App.OpenFolder(Path.GetDirectoryName(path)!); } catch { }
+            return;
+        }
         var mac = OperatingSystem.IsMacOS();
         var psi = new System.Diagnostics.ProcessStartInfo(mac ? "open" : "explorer.exe") { UseShellExecute = false };
         if (mac) { psi.ArgumentList.Add("-R"); psi.ArgumentList.Add(path); }
@@ -748,6 +785,8 @@ internal sealed class MainWindow : Window
         if (_startMinimizedBox.IsChecked == true)
             hints.Add(OperatingSystem.IsMacOS()
                 ? "Voltage Server starts with only the menu bar icon; choose Open Voltage Server there to see the window. Phones can connect as usual."
+                : OperatingSystem.IsLinux()
+                ? "Voltage Server starts without its window; click the tray icon or open Voltage Server from the app menu to see it. Phones can connect as usual."
                 : "Voltage Server starts with only the tray icon; click it to open the window. Phones can connect as usual.");
         if ((_autostartBox.IsChecked == true || _startMinimizedBox.IsChecked == true) && !Vault.IsRemembered)
             hints.Add($"“Remember on this {App.Machine}” is off, so the master password is still asked when it starts.");

@@ -6,7 +6,7 @@ namespace VoltageServer;
 /// <summary>
 /// "Start Voltage Server when I sign in". On Windows: a value in the user's
 /// HKCU\Software\Microsoft\Windows\CurrentVersion\Run key. On macOS: a LaunchAgent in
-/// ~/Library/LaunchAgents. Both start the program with <see cref="Flag"/>, so it knows it was started
+/// ~/Library/LaunchAgents. On Linux: a .desktop file in ~/.config/autostart. All start the program with <see cref="Flag"/>, so it knows it was started
 /// at sign-in. A test server (VOLTAGE_INSTANCE set) uses its own entry, so it never changes the real one.
 /// </summary>
 public static class Autostart
@@ -26,10 +26,26 @@ public static class Autostart
     private static string AgentPath => Path.Combine(AgentDir, AgentLabel + ".plist");
     private static string OldAgentPath => Path.Combine(AgentDir, OldAgentBase + Suffix + ".plist");
 
+    private static string DesktopEntryPath => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.DoNotVerify),
+        "autostart", "voltage-server" + Suffix + ".desktop");
+
+    /// <summary>A program path as a quoted argument of a .desktop file's Exec line (Desktop Entry Specification).</summary>
+    internal static string DesktopQuote(string path)
+    {
+        var s = new System.Text.StringBuilder("\"");
+        foreach (var c in path)
+        {
+            if (c is '"' or '`' or '$' or '\\') s.Append("\\\\"); // one backslash for Exec, doubled for the file format
+            s.Append(c == '\\' ? "\\\\" : c == '%' ? "%%" : c.ToString());
+        }
+        return s.Append('"').ToString();
+    }
+
     /// <summary>True when this run was started by the system at sign-in.</summary>
     public static bool StartedAtSignIn(IEnumerable<string> args) => args.Contains(Flag, StringComparer.OrdinalIgnoreCase);
 
-    public static bool IsSupported => OperatingSystem.IsWindows() || OperatingSystem.IsMacOS();
+    public static bool IsSupported => OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() || OperatingSystem.IsLinux();
 
     /// <summary>True when sign-in starts this copy of the program.</summary>
     public static bool IsEnabled
@@ -45,6 +61,8 @@ public static class Autostart
                 }
                 if (OperatingSystem.IsMacOS())
                     return File.Exists(AgentPath) && File.ReadAllText(AgentPath).Contains(SecurityElement.Escape(Target()));
+                if (OperatingSystem.IsLinux())
+                    return File.Exists(DesktopEntryPath) && File.ReadAllText(DesktopEntryPath).Contains("Exec=" + DesktopQuote(Environment.ProcessPath!) + " ");
             }
             catch { /* treat as off */ }
             return false;
@@ -92,6 +110,25 @@ public static class Autostart
                 </plist>
                 """);
         }
+        else if (OperatingSystem.IsLinux())
+        {
+            if (!on)
+            {
+                if (File.Exists(DesktopEntryPath)) File.Delete(DesktopEntryPath);
+                return;
+            }
+            Directory.CreateDirectory(Path.GetDirectoryName(DesktopEntryPath)!);
+            File.WriteAllText(DesktopEntryPath, $"""
+                [Desktop Entry]
+                Type=Application
+                Name=Voltage Server
+                Exec={DesktopQuote(Environment.ProcessPath!)} {Flag}
+                Icon=voltage-server
+                Terminal=false
+                X-GNOME-Autostart-enabled=true
+
+                """.ReplaceLineEndings("\n"));
+        }
         else throw new PlatformNotSupportedException("Starting at sign-in isn't supported on this system.");
     }
 
@@ -126,6 +163,7 @@ public static class Autostart
                 }
                 else if (File.Exists(AgentPath) && !IsEnabled) Set(true);
             }
+            else if (OperatingSystem.IsLinux() && File.Exists(DesktopEntryPath) && !IsEnabled) Set(true);
         }
         catch (Exception ex) { Debug.WriteLine("Autostart refresh: " + ex.Message); }
     }

@@ -13,7 +13,7 @@ using VoltageServer.Web;
 namespace VoltageServer.Mac;
 
 /// <summary>
-/// Voltage Server for macOS. Starts the same way as the Windows server: unlock the data with the master
+/// Voltage Server for macOS and Linux. Starts the same way as the Windows server: unlock the data with the master
 /// password (or the key remembered in the keychain), run a pending restore, back up if the version changed,
 /// then start the HTTPS server and show the window. Closing the window keeps the server running in the
 /// menu bar; Quit (menu bar icon or ⌘Q) stops it.
@@ -38,6 +38,9 @@ public sealed class App : Application
 
     public static string DataDir => ServerPaths.DataDir;
 
+    /// <summary>Shown when a Linux computer has no secret-tool, so the key can't be remembered.</summary>
+    public const string NoKeyringHint = "Remembering needs secret-tool: install the package libsecret-tools (Debian, Ubuntu) or libsecret (Fedora, Arch) and start Voltage Server again.";
+
     /// <summary>"Mac" on macOS, "PC" elsewhere: used in wording.</summary>
     public static string Machine => OperatingSystem.IsMacOS() ? "Mac" : "PC";
 
@@ -46,6 +49,7 @@ public sealed class App : Application
 
     private MainWindow? _main;
     private TrayIcon? _tray;
+    private System.Runtime.InteropServices.PosixSignalRegistration? _sigTerm;
 
     public override void Initialize()
     {
@@ -70,6 +74,10 @@ public sealed class App : Application
             desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
             desktop.ShutdownRequested += (_, _) => Exiting = true; // ⌘Q / Quit in the app menu
             desktop.Exit += (_, _) => OnExit();
+            // Signing out, or the Linux installer: stop the server properly instead of just ending.
+            if (OperatingSystem.IsLinux())
+                _sigTerm = System.Runtime.InteropServices.PosixSignalRegistration.Create(System.Runtime.InteropServices.PosixSignal.SIGTERM,
+                    c => { c.Cancel = true; Dispatcher.UIThread.Post(Quit); });
             Dispatcher.UIThread.Post(() => _ = StartAsync());
         }
         if (TryGetFeature(typeof(IActivatableLifetime)) is IActivatableLifetime activatable)
@@ -79,7 +87,7 @@ public sealed class App : Application
 
     private async Task StartAsync()
     {
-        string? restored;
+        string? restored, notRemembered = null;
         try
         {
             Directory.CreateDirectory(DataDir);
@@ -90,7 +98,9 @@ public sealed class App : Application
                 var unlock = new UnlockWindow(DataDir);
                 if (!await unlock.Run(null) || unlock.Key == null) { Shutdown(0); return; }
                 key = unlock.Key;
-                if (unlock.Remember) Vault.Remember(key); else Vault.Forget();
+                // A keyring that's locked or missing doesn't stop the server; it asks again next time.
+                try { if (unlock.Remember) Vault.Remember(key); else Vault.Forget(); }
+                catch (Exception ex) when (unlock.Remember) { notRemembered = ex.Message; }
                 restored = unlock.RestoredFrom;
             }
             else restored = null;
@@ -132,8 +142,10 @@ public sealed class App : Application
         CreateTray();
         Autostart.RefreshIfEnabledElsewhere();
         // Start minimized: only the menu bar icon. Messages below still need the window, so show it for those.
-        if (!Settings.StartMinimized || ServerIdentity.WasReplaced || restored != null) _main.Show();
+        if (!Settings.StartMinimized || ServerIdentity.WasReplaced || restored != null || notRemembered != null) _main.Show();
         await _main.StartServerAsync(Settings.Port);
+        if (notRemembered != null)
+            await Dialogs.Message(_main, "Voltage Server", "The master password will be asked again the next time Voltage Server starts.\n\n" + notRemembered);
         if (ServerIdentity.WasReplaced)
             await Dialogs.Message(_main, "Voltage Server", "This data came from a PC with an older server key that only that PC could read, so Voltage Server made a new one.\n\n" +
                 "Paired phones need to pair again (Phones → Pair a phone).");
@@ -158,7 +170,7 @@ public sealed class App : Application
         var pair = new NativeMenuItem("Pair a phone…");
         pair.Click += (_, _) => { ShowMainWindow(); _ = _main?.OpenPairing(); };
         var quit = new NativeMenuItem("Quit Voltage Server");
-        quit.Click += (_, _) => _ = QuitFromTray();
+        quit.Click += (_, _) => _ = AskToQuit();
         _tray = new TrayIcon
         {
             Icon = WindowIcon,
@@ -182,13 +194,15 @@ public sealed class App : Application
         w.Activate();
     }
 
-    private async Task QuitFromTray()
+    /// <summary>Asks first, then stops the server (tray menu, and a button on Linux).</summary>
+    public static async Task AskToQuit()
     {
+        var main = (Current as App)?._main;
         var phones = Devices.All().Count;
         var msg = "Stop the server and quit?\n\n" + (phones > 0
             ? $"Your {phones} paired phone{(phones == 1 ? "" : "s")} can't connect until you start Voltage Server again."
             : "Phones can't connect until you start Voltage Server again.");
-        if (!await Dialogs.Confirm(_main?.IsVisible == true ? _main : null, "Quit Voltage Server", msg, "Quit", "Cancel")) return;
+        if (!await Dialogs.Confirm(main?.IsVisible == true ? main : null, "Quit Voltage Server", msg, "Quit", "Cancel")) return;
         Quit();
     }
 
